@@ -34,7 +34,7 @@ export default function Hero() {
           </p>
 
           <p className="text-slate-600 mt-2">
-            Providing trustworthy and authoritative legal services for over 10+ years 
+            Providing trustworthy and authoritative legal services for over 6+ years 
             in civil, criminal, income tax, and company matters across the Judge Court 
             and High Court in Bangladesh.
           </p>

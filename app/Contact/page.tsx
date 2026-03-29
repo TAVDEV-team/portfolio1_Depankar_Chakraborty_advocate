@@ -277,7 +277,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             </button>
 
           </form>
-        {status && <p className="mt-4">{status}</p>}
+        {status && <p className="mt-4 text-yellow-700 font-bold  px-8">{status}</p>}
         </div>
 
       </section>

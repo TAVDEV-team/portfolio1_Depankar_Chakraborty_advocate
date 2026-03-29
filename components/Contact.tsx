@@ -5,6 +5,46 @@ import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 
 export default function Contact() {
   const [category, setCategory] = useState("");
+   const [form, setForm] = useState({ name: '', email: '', message: '',subject:'' });
+  const [status, setStatus] = useState('');
+
+  const handleChange = (
+  e: React.ChangeEvent<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >
+) => {
+  setForm({ ...form, [e.target.name]: e.target.value });
+};
+
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  
+  // Check form data in console first
+  console.log('Submitting form:', form);
+
+  setStatus('Sending...');
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    });
+    const data = await res.json();
+    console.log('Response from API:', data);
+
+    if (res.ok) {
+      setStatus('Message sent successfully!');
+      setForm({ name: '', email: '',subject:'', message: '' });
+    } else {
+      setStatus(`Error: ${data.error}`);
+    }
+  } catch (err) {
+    console.log('Fetch error:', err);
+    setStatus('Something went wrong.');
+  }
+};
+
 
   return (
     <section className="py-24 bg-white">
@@ -83,71 +123,89 @@ export default function Contact() {
               Send us a Message
             </h2>
 
-            <form className="space-y-6">
+            <form className="p-6 space-y-6" onSubmit={handleSubmit}>
 
-  {/* Name */}
-  <div>
-    <label className="block mb-2 font-medium text-gray-700">
-      Your Name
-    </label>
-    <input
-      type="text"
-      required
-      className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500"
-    />
-  </div>
+            <div className="grid md:grid-cols-2 gap-6">
 
-  {/* Email */}
-  <div>
-    <label className="block mb-2 font-medium text-gray-700">
-      Your Email
-    </label>
-    <input
-      type="email"
-      required
-      className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500"
-    />
-  </div>
+              <div>
+                <label className="block text-sm font-semibold mb-1 text-gray-500">
+                  Full Name
+                </label>
 
-  {/* Category */}
-  <div>
-    <label className="block mb-2 font-medium text-gray-700">
-      Legal Matter Category
-    </label>
-    <select
-      required
-      className="w-full border text-gray-700 border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500"
-      value={category}
-      onChange={(e) => setCategory(e.target.value)}
-    >
-      <option value="">Select Category</option>
-      <option value="civil">Civil</option>
-      <option value="criminal">Criminal</option>
-      <option value="income-tax">Income Tax</option>
-      <option value="company-matters">Company Matters</option>
-    </select>
-  </div>
+                <input
+                    className="w-full border rounded-md p-3 text-gray-500"
+                    placeholder="Your name"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                  />
+              </div>
 
-  {/* Message */}
-  <div>
-    <label className="block mb-2 font-medium text-gray-700">
-      Your Message
-    </label>
-    <textarea
-      required
-      rows={4}
-      className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500"
-    />
-  </div>
 
-  <button
-    type="submit"
-    className="bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
-  >
-    Submit Message
-  </button>
+              <div>
+                <label className="block text-sm font-semibold mb-1 text-gray-600">
+                  Email
+                </label>
 
-</form>
+              <input
+                className="w-full border rounded-md p-3 text-gray-500"
+                placeholder="name@mail.com"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+              />
+              </div>
+
+            </div>
+
+
+            <div>
+
+      <label className="block text-sm font-semibold mb-1 text-gray-600">
+        Legal Matter Type
+      </label>
+
+      <select
+        name="subject"
+        value={form.subject}
+        onChange={handleChange}
+        className="w-full border rounded-md p-3 text-gray-500"
+      >
+        <option value="">Select Case Type</option>
+        <option value="Civil">Civil</option>
+        <option value="Criminal">Criminal</option>
+        <option value="Income Tax">Income Tax</option>
+        <option value="Company Matters">Company Matters</option>
+      </select>
+
+            </div>
+
+
+            <div>
+
+              <label className="block text-sm font-semibold mb-1 text-gray-600">
+                Case Description
+              </label>
+
+              <textarea
+              rows={5}
+              className="w-full border rounded-md p-3 text-gray-500"
+              placeholder="Briefly describe your case..."
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              required
+            />
+
+            </div>
+
+
+            <button type="submit" className="bg-blue-900 text-white px-10 py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
+              Submit Request
+            </button>
+
+          </form>
+        {status && <p className="mt-4 text-yellow-700 font-bold  px-8">{status}</p>}
 
           </div>
 
