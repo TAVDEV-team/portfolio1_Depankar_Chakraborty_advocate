@@ -1,3 +1,6 @@
+
+"use client";
+import Link from "next/link";
 import Image from "next/image"
 
 export default function Hero() {
@@ -31,20 +34,20 @@ export default function Hero() {
           </p>
 
           <p className="text-slate-600 mt-2">
-            Providing trustworthy and authoritative legal services for over 10+ years 
+            Providing trustworthy and authoritative legal services for over 6+ years 
             in civil, criminal, income tax, and company matters across the Judge Court 
             and High Court in Bangladesh.
           </p>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
 
-            <button className="w-full sm:w-auto bg-blue-800 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-semibold hover:bg-blue-950 transition">
-              Request Consultation -
-            </button>
+            <Link href="/Contact" className="w-full sm:w-auto bg-blue-800 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-semibold hover:bg-blue-950 transition">
+              Request Consultation →
+            </Link>
 
-            <button className="w-full sm:w-auto bg-white text-blue-900 border border-blue-900 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-semibold hover:bg-blue-50 transition">
+            <Link href="/case-results" className="w-full sm:w-auto bg-white text-blue-900 border border-blue-900 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-semibold hover:bg-blue-50 transition">
               View Success Stories
-            </button>
+            </Link>
 
           </div>
 

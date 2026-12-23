@@ -7,7 +7,11 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '',subject:'' });
   const [status, setStatus] = useState('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -273,7 +277,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             </button>
 
           </form>
-        {status && <p className="mt-4">{status}</p>}
+        {status && <p className="mt-4 text-yellow-700 font-bold  px-8">{status}</p>}
         </div>
 
       </section>
