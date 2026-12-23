@@ -2,11 +2,11 @@ import Image from "next/image"
 
 export default function About() {
   return (
-    <section className="py-24 bg-gray-100">
+    <section className="py-14 sm:py-20 lg:py-24 bg-gray-100">
 
       <div className="container mx-auto px-4">
 
-        <div className="flex flex-col md:flex-row gap-16 items-center">
+        <div className="flex flex-col md:flex-row gap-8 lg:gap-16 items-center">
 
           <div className="w-full md:w-1/3">
 
@@ -22,7 +22,7 @@ export default function About() {
 
           </div>
 
-          <div className="md:w-2/3 space-y-6">
+          <div className="w-full md:w-2/3 space-y-6">
 
             <h2 className="text-3xl font-bold text-black">
               Meet Adv. Rajib Chakroborty

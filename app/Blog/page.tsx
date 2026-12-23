@@ -10,7 +10,7 @@ export default function BlogPage() {
       <Navbar />
 
       {/* HERO SECTION */}
-      <section className="relative bg-[#1a2a44] py-20 overflow-hidden">
+      <section className="relative bg-[#1a2a44] py-12 sm:py-16 lg:py-20 overflow-hidden">
 
         <div className="absolute inset-0">
           <Image
@@ -22,13 +22,13 @@ export default function BlogPage() {
                                                     />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6 text-white">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 text-white">
 
           <span className="inline-block px-3 py-1 bg-[#c5a059] text-xs font-bold uppercase tracking-widest">
             Featured Insight
           </span>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif mt-6 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif mt-6 leading-tight">
             Navigating New Compliance Standards in Corporate Governance
           </h1>
 
@@ -49,7 +49,7 @@ export default function BlogPage() {
 
 
       {/* BLOG CONTENT */}
-      <section className="max-w-7xl mx-auto px-6 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
 
         <div className="flex flex-col lg:flex-row gap-12">
 
@@ -64,7 +64,7 @@ export default function BlogPage() {
             {/* ARTICLE 1 */}
             <article className="flex flex-col md:flex-row gap-8 group">
 
-              <div className="md:w-1/3 relative h-48">
+              <div className="md:w-1/3 relative aspect-video md:h-48">
 
                 <Image
                                                       src="/family.png"
@@ -139,7 +139,7 @@ export default function BlogPage() {
             </article>
             {/* ARTICLE 3 */}
 <article className="flex flex-col md:flex-row gap-8 group">
-  <div className="md:w-1/3 shrink-0">
+  <div className="md:w-1/3 shrink-0 aspect-video">
     <Image
                                                       src="/article3.png"
                                                       alt="Advocate Rajib"

@@ -17,17 +17,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-gray-50 border-b">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
+      <div className="container mx-auto px-3 sm:px-4">
+        <div className="flex items-center justify-between h-16 sm:h-20">
 
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <span className="text-primary text-3xl">⚖️</span>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold text-blue-900">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="text-primary text-2xl sm:text-3xl shrink-0">⚖️</span>
+            <div className="flex min-w-0 flex-col">
+              <span className="text-base sm:text-xl font-bold text-blue-900 truncate">
                 Advocate Chakroborty
               </span>
-              <span className="text-[10px] uppercase tracking-widest text-slate-500">
+              <span className="text-[8px] sm:text-[10px] uppercase tracking-widest text-slate-500 truncate">
                 Judge Court of Bangladesh
               </span>
             </div>

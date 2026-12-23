@@ -86,7 +86,7 @@ export default function PracticeAreas() {
 
       {/* Hero Section */}
       <section
-        className="py-24 text-center text-white"
+        className="py-14 sm:py-20 lg:py-24 text-center text-white"
         style={{
           background:
             "linear-gradient(rgba(15,23,42,0.9), rgba(15,23,42,0.85)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f')",
@@ -94,9 +94,9 @@ export default function PracticeAreas() {
           backgroundPosition: "center",
         }}
       >
-        <div className="max-w-3xl mx-auto px-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
 
-          <h1 className="text-4xl md:text-5xl font-serif mb-4">
+          <h1           className="text-3xl sm:text-4xl md:text-5xl font-serif mb-4">
             Our Practice Areas
           </h1>
 
@@ -112,7 +112,7 @@ export default function PracticeAreas() {
 
 
       {/* Practice Areas Grid */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
@@ -152,7 +152,7 @@ export default function PracticeAreas() {
 
 
       {/* CTA Section */}
-      <section className="bg-slate-900 text-white py-20 px-6 text-center">
+      <section className="bg-slate-900 text-white py-12 sm:py-16 lg:py-20 px-4 sm:px-6 text-center">
 
         <div className="max-w-4xl mx-auto">
 

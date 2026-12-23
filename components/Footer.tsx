@@ -1,9 +1,9 @@
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-white py-16">
+    <footer className="bg-slate-950 text-white py-12 sm:py-16">
       <div className="container mx-auto px-4">
 
-        <div className="grid md:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
 
           {/* About */}
           <div>
@@ -66,8 +66,22 @@ export default function Footer() {
         </div>
 
         {/* Bottom Line */}
-        <div className="border-t border-slate-800 mt-12 pt-6 text-center text-sm text-slate-500">
-          © {new Date().getFullYear()} Advocate Depankar Chakraborty. All Rights Reserved.
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-6 text-center text-xs text-slate-400 md:flex-row md:text-left">
+          <p>
+            © {new Date().getFullYear()} Advocate Depankar Chakraborty. All Rights Reserved.
+          </p>
+          <a
+            href="https://tavdev.com/"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            aria-label="TAV DEV — Website development and SEO"
+            className="group transition-colors hover:text-white"
+          >
+            Website development &amp; SEO by{" "}
+            <span className="font-semibold text-blue-400 transition-colors group-hover:text-white">
+              TAV DEV
+            </span>
+          </a>
         </div>
 
       </div>

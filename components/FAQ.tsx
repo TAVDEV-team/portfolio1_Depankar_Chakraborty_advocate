@@ -26,7 +26,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-24 bg-gray-200">
+    <section className="py-14 sm:py-20 lg:py-24 bg-gray-200">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold mb-10 text-black">
           Common Questions
@@ -36,7 +36,7 @@ export default function FAQ() {
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="bg-white text-black p-6 rounded shadow cursor-pointer"
+              className="bg-white text-black p-4 sm:p-6 rounded shadow cursor-pointer"
               onClick={() => toggleFAQ(index)}
             >
               <div className="flex justify-between items-center">

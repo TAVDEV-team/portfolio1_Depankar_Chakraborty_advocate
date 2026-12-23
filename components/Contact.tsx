@@ -7,7 +7,7 @@ export default function Contact() {
   const [category, setCategory] = useState("");
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-14 sm:py-20 lg:py-24 bg-white">
       <div className="container mx-auto px-4">
 
         <div className="grid md:grid-cols-2 gap-16">
@@ -20,7 +20,7 @@ export default function Contact() {
   </h2>
 
   <p className="text-gray-600 leading-relaxed">
-    What would you like to share with us? If you'd like to contact us with
+    What would you like to share with us? If you&apos;d like to contact us with
     questions or suggestions, we would love to hear from you. If you have
     a comment about this website, you can also send us your feedback.
   </p>

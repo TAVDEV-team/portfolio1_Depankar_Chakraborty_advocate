@@ -2,15 +2,15 @@ import Image from "next/image";
 
 export default function BlogSection() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-14 sm:py-20 lg:py-24 bg-white">
 
       <div className="container mx-auto px-4">
 
-        <h2 className="text-3xl font-bold mb-12 text-black">
+        <h2 className="text-3xl font-bold mb-8 sm:mb-12 text-black">
           Legal Insights
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
           <div>
             <Image
@@ -18,7 +18,7 @@ export default function BlogSection() {
               alt="Labor Law"
               width={500}
               height={300}
-              className="rounded mb-4"
+              className="rounded mb-4 w-full aspect-video object-cover"
             />
 
             <h4 className="font-bold text-black">

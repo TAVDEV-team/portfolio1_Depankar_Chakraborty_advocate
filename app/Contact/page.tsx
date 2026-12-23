@@ -7,7 +7,7 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '',subject:'' });
   const [status, setStatus] = useState('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -47,10 +47,10 @@ const handleSubmit = async (e: React.FormEvent) => {
       <Navbar />
 
       {/* HERO */}
-      <section className="bg-gray-800 text-white py-16 px-4">
+      <section className="bg-gray-800 text-white py-12 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             Contact Our Legal Experts
           </h1>
 
@@ -64,7 +64,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
       {/* MAIN GRID */}
-      <section className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-3 gap-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
 
         {/* LEFT SIDE */}
         <aside className="space-y-8">
@@ -234,11 +234,11 @@ const handleSubmit = async (e: React.FormEvent) => {
       </label>
 
       <select
+        className="w-full border rounded-md p-3 text-gray-500"
         name="subject"
         value={form.subject}
         onChange={handleChange}
-        className="w-full border rounded-md p-3 text-gray-500"
-      >
+         >
         <option value="">Select Case Type</option>
         <option value="Civil">Civil</option>
         <option value="Criminal">Criminal</option>
@@ -280,15 +280,15 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
       {/* MAP */}
-      <section className="bg-gray-50 py-20">
+      <section className="bg-gray-50 py-12 sm:py-16 lg:py-20">
 
-        <div className="max-w-6xl mx-auto px-6 text-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
 
-          <h2 className="text-3xl font-bold mb-6 text-black">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-black">
             Judge Court Chamber Location
           </h2>
 
-          <div className="w-full h-[400px] rounded-xl overflow-hidden shadow-lg">
+          <div className="w-full h-[300px] sm:h-[400px] rounded-xl overflow-hidden shadow-lg">
 
             <iframe
               src="https://www.google.com/maps?q=Ajimunnessa+Bhavan+5/1+Kailash+Ghosh+Lane+Dhaka&output=embed"

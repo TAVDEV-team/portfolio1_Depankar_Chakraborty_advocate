@@ -2,15 +2,15 @@ import Image from "next/image";
 
 export default function CaseStudies() {
   return (
-    <section className="py-24 bg-slate-900 text-white">
+    <section className="py-14 sm:py-20 lg:py-24 bg-slate-900 text-white">
 
       <div className="container mx-auto px-4">
 
-        <h2 className="text-4xl font-bold mb-16">
+        <h2 className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16">
           Notable Success Stories
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
 
           <div className="space-y-4">
 
@@ -19,7 +19,7 @@ export default function CaseStudies() {
               alt="Lawyer case"
               width={600}
               height={400}
-              className="rounded"
+              className="rounded w-full h-auto aspect-video object-cover"
             />
 
             <h4 className="text-2xl font-bold">

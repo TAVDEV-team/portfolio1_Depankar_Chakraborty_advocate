@@ -28,8 +28,9 @@ await transporter.sendMail({
 });
 
     return NextResponse.json({ message: 'Email sent successfully!' });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error(err);
-    return NextResponse.json({ error: err.message || 'Email failed' }, { status: 500 });
+    const message = err instanceof Error ? err.message : 'Email failed';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

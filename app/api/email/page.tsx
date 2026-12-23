@@ -26,7 +26,7 @@ export default function ContactPage() {
       } else {
         setStatus(`Error: ${data.error}`);
       }
-    } catch (err) {
+    } catch {
       setStatus('Something went wrong.');
     }
   };

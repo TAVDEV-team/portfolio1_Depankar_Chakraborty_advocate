@@ -8,29 +8,29 @@ export default function About() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative bg-legal-navy py-16 lg:py-24 overflow-hidden bg-gray-800">
+      <section className="relative bg-legal-navy py-12 sm:py-16 lg:py-24 overflow-hidden bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="lg:flex lg:items-center lg:space-x-12">
             <div className="lg:w-1/2 text-center lg:text-left">
               <span className="inline-block text-legal-gold font-semibold tracking-widest uppercase text-sm mb-4 text-yellow-500">
                 Establishing Justice Since 1998
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight">
                 Advocating for Your Rights with Integrity
               </h1>
               <h4 className="mt-6 text-gray-300 text-lg max-w-2xl mx-auto lg:mx-0">
                 Providing sophisticated legal counsel and dedicated representation to protect what matters most to you.
               </h4>
             </div>
-            <div className="mt-12 lg:mt-0 lg:w-1/2 flex justify-center lg:justify-end">
-              <div className="relative group">
+            <div className="mt-8 sm:mt-12 lg:mt-0 lg:w-1/2 flex justify-center lg:justify-end">
+              <div className="relative group max-w-md">
                 <div className="absolute -inset-4 border-2 border-legal-gold rounded-sm translate-x-4 translate-y-4 -z-10 transition group-hover:translate-x-2 group-hover:translate-y-2"></div>
                  <Image
                                             src="/rajib2.jpg"
                                             alt="Advocate Rajib"
                                             width={500}
                                             height={500}
-                                            className="object-cover w-full h-full"
+                                            className="object-cover w-full h-auto rounded"
                                           />
               </div>
             </div>
@@ -40,7 +40,7 @@ export default function About() {
       </section>
 
       {/* Bio Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Bio Text */}
@@ -52,7 +52,7 @@ export default function About() {
                   Founded on the principles of transparency and relentless advocacy, our firm has spent over two decades navigating the complex landscape of civil and corporate law. We believe that every client deserves a voice that is both powerful and ethical.
                 </p>
                 <p>
-                  Our lead partner, Alexander Vance, brings a wealth of experience from prestigious international courtrooms to our local practice. We don't just provide legal services; we build long-term partnerships based on mutual respect and unwavering commitment to your success.
+                  Our lead partner, Alexander Vance, brings a wealth of experience from prestigious international courtrooms to our local practice. We don&apos;t just provide legal services; we build long-term partnerships based on mutual respect and unwavering commitment to your success.
                 </p>
               </div>
 
@@ -107,9 +107,9 @@ export default function About() {
       </section>
 
       {/* Core Values Section */}
-      <section className="py-20 bg-legal-navy text-white text-center bg-gray-800">
+      <section className="py-12 sm:py-16 lg:py-20 bg-legal-navy text-white text-center bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-serif font-bold">Our Core Values</h2>
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold">Our Core Values</h2>
           <div className="heading-divider mx-auto mb-16 text-yellow-500 font-bold">_______</div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
@@ -144,9 +144,9 @@ export default function About() {
       </section>
 
       {/* Call To Action Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-white p-12 shadow-xl rounded-sm border border-gray-100">
-          <h2 className="text-4xl font-serif text-legal-navy mb-4 text-blue-950 font-bold">Discuss Your Case Today</h2>
+      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-white p-6 sm:p-10 lg:p-12 shadow-xl rounded-sm border border-gray-100">
+          <h2 className="text-3xl sm:text-4xl font-serif text-legal-navy mb-4 text-blue-950 font-bold">Discuss Your Case Today</h2>
           <p className="text-legal-charcoal mb-8 max-w-lg mx-auto text-gray-700 text-lg">
             Confidential consultations available. Let us help you navigate your legal challenges with precision and care.
           </p>
