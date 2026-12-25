@@ -46,7 +46,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
   return (
-    <section className="section-space bg-brand-surface">
+    <section className="section-space bg-navy-alt text-body">
       <div className="site-container">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
 
@@ -60,19 +60,19 @@ const handleSubmit = async (e: React.FormEvent) => {
   </h2>
   </div>
 
-  <p className="max-w-xl leading-7 text-slate-600">
+  <p className="max-w-xl leading-7 text-muted">
     What would you like to share with us? If you&apos;d like to contact us with
     questions or suggestions, we would love to hear from you. If you have
     a comment about this website, you can also send us your feedback.
   </p>
 
-  <div className="space-y-6 text-slate-700">
+  <div className="space-y-6 text-muted">
 
     {/* Judge Court */}
     <div className="flex gap-4">
-      <FaMapMarkerAlt aria-hidden="true" className="mt-1 text-xl text-brand-gold" />
+      <FaMapMarkerAlt aria-hidden="true" className="mt-1 text-xl text-accent" />
       <div>
-        <h4 className="mb-2 inline-block border-b-2 border-brand-gold pb-1 font-semibold text-brand-navy">
+        <h4 className="mb-2 inline-block border-b border-border pb-1 font-semibold text-heading">
           Judge Court Chamber :
         </h4>
         <p>
@@ -85,9 +85,9 @@ const handleSubmit = async (e: React.FormEvent) => {
 
     {/* High Court */}
     <div className="flex gap-4">
-      <FaMapMarkerAlt aria-hidden="true" className="mt-1 text-xl text-brand-gold" />
+      <FaMapMarkerAlt aria-hidden="true" className="mt-1 text-xl text-accent" />
       <div>
-        <h4 className="mb-2 inline-block border-b-2 border-brand-gold pb-1 font-semibold text-brand-navy">
+        <h4 className="mb-2 inline-block border-b border-border pb-1 font-semibold text-heading">
           High Court Chamber :
         </h4>
         <p>
@@ -102,12 +102,12 @@ const handleSubmit = async (e: React.FormEvent) => {
     <div className="space-y-2">
 
       <div className="flex items-center gap-3">
-        <FaPhoneAlt aria-hidden="true" className="text-brand-gold" />
+        <FaPhoneAlt aria-hidden="true" className="text-accent" />
         <p><strong>Mobile:</strong> 01715353165</p>
       </div>
 
       <div className="flex items-center gap-3">
-        <FaEnvelope aria-hidden="true" className="text-brand-gold" />
+        <FaEnvelope aria-hidden="true" className="text-accent" />
         <p><strong>Email:</strong> crajib8844@gmail.com</p>
       </div>
 
@@ -120,7 +120,7 @@ const handleSubmit = async (e: React.FormEvent) => {
           {/* RIGHT SIDE - FORM */}
           <div className="surface-card p-6 sm:p-8">
 
-            <h2 className="mb-8 text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
+            <h2 className="mb-8 text-2xl font-bold tracking-tight text-heading sm:text-3xl">
               Send us a Message
             </h2>
 
@@ -129,7 +129,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             <div className="grid md:grid-cols-2 gap-6">
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-heading">
                   Full Name
                 </label>
 
@@ -144,7 +144,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-heading">
                   Email
                 </label>
 
@@ -162,7 +162,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-      <label className="mb-2 block text-sm font-semibold text-slate-700">
+      <label className="mb-2 block text-sm font-semibold text-heading">
         Legal Matter Type
       </label>
 
@@ -184,7 +184,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-              <label className="mb-2 block text-sm font-semibold text-slate-700">
+              <label className="mb-2 block text-sm font-semibold text-heading">
                 Case Description
               </label>
 
@@ -206,7 +206,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             </button>
 
           </form>
-        {status && <p role="status" className="mt-4 text-sm font-semibold text-brand-navy">{status}</p>}
+        {status && <p role="status" className="mt-4 text-sm font-semibold text-accent">{status}</p>}
 
           </div>
 

@@ -6,7 +6,7 @@ import CaseCard from "./CaseCard";
 
 const CaseGrid: React.FC = () => {
   return (
-    <section className="section-space bg-brand-surface">
+    <section className="section-space bg-navy-alt text-body">
       <div className="site-container">
         
         {/* Heading */}
@@ -15,7 +15,7 @@ const CaseGrid: React.FC = () => {
           <h2 className="section-title">
             Representative Case Results
           </h2>
-          <p className="mt-4 max-w-2xl leading-7 text-slate-600">
+          <p className="mt-4 max-w-2xl leading-7 text-muted">
             A selection of recent legal outcomes demonstrating successful advocacy across civil,
             criminal, and corporate matters.
           </p>

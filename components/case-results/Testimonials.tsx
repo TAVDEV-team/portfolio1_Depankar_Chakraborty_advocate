@@ -24,10 +24,10 @@ const testimonials: Testimonial[] = [
 
 const Testimonials = () => {
   return (
-    <section className="section-space bg-brand-surface">
+    <section className="section-space bg-navy text-body">
       <div className="site-container text-center">
         <p className="eyebrow mb-3">Client experiences</p>
-        <h2 className="mb-10 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+        <h2 className="mb-10 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
           Client Testimonials
         </h2>
 
@@ -42,12 +42,12 @@ const Testimonials = () => {
               className="surface-card h-full p-7 text-left"
             >
 
-              <span aria-hidden="true" className="text-3xl leading-none text-brand-gold">“</span>
-              <p className="mt-2 leading-7 text-slate-600">
+              <span aria-hidden="true" className="text-3xl leading-none text-accent">“</span>
+              <p className="mt-2 leading-7 text-muted">
                 “{t.text}”
               </p>
 
-              <h3 className="mt-5 border-t border-slate-100 pt-4 font-semibold text-brand-navy">
+              <h3 className="mt-5 border-t border-border pt-4 font-semibold text-heading">
                 — {t.name}
               </h3>
             </motion.div>

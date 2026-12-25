@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 
-export default function FAQ() {
+type FAQProps = {
+  backgroundClass?: "bg-navy" | "bg-navy-alt";
+};
+
+export default function FAQ({ backgroundClass = "bg-navy" }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs = [
@@ -26,7 +30,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="section-space bg-white">
+    <section className={`section-space ${backgroundClass} text-body`}>
       <div className="site-container">
         <div className="mb-10 max-w-2xl">
           <p className="eyebrow mb-3">Answers before you begin</p>
@@ -43,15 +47,15 @@ export default function FAQ() {
                 className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
                 onClick={() => toggleFAQ(index)}
               >
-                <span className="text-base font-semibold text-brand-ink sm:text-lg">{faq.question}</span>
-                <span aria-hidden="true" className="text-2xl font-normal text-brand-gold">
+                <span className="text-base font-semibold text-heading sm:text-lg">{faq.question}</span>
+                <span aria-hidden="true" className="text-2xl font-normal text-accent">
                   {openIndex === index ? "-" : "+"}
                 </span>
               </button>
               <p
                 id={`faq-answer-${index}`}
                 hidden={openIndex !== index}
-                className="px-5 pb-5 leading-7 text-slate-600 sm:px-6 sm:pb-6"
+                className="px-5 pb-5 leading-7 text-muted sm:px-6 sm:pb-6"
               >
                 {faq.answer}
               </p>

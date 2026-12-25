@@ -32,12 +32,12 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-brand-surface px-4 py-12 sm:py-20">
+    <main className="min-h-screen bg-navy px-4 py-12 text-body sm:py-20">
       <div className="surface-card mx-auto max-w-xl p-6 sm:p-10">
       <p className="eyebrow mb-3">Get in touch</p>
       <h1 className="section-title mb-8">Contact the Advocate</h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-        <label className="space-y-2 text-sm font-semibold text-slate-700">
+        <label className="space-y-2 text-sm font-semibold text-heading">
           <span>Your name</span>
         <input
           type="text"
@@ -49,7 +49,7 @@ export default function ContactPage() {
           className="form-control"
         />
         </label>
-        <label className="space-y-2 text-sm font-semibold text-slate-700">
+        <label className="space-y-2 text-sm font-semibold text-heading">
           <span>Email address</span>
         <input
           type="email"
@@ -61,7 +61,7 @@ export default function ContactPage() {
           className="form-control"
         />
         </label>
-        <label className="space-y-2 text-sm font-semibold text-slate-700">
+        <label className="space-y-2 text-sm font-semibold text-heading">
           <span>Message</span>
         <textarea
           name="message"
@@ -76,7 +76,7 @@ export default function ContactPage() {
           Send
         </button>
       </form>
-      {status && <p role="status" className="mt-4 text-sm font-semibold text-brand-navy">{status}</p>}
+      {status && <p role="status" className="mt-4 text-sm font-semibold text-accent">{status}</p>}
       </div>
     </main>
   );

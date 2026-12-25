@@ -46,20 +46,20 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
   return (
-    <main>
+    <main className="bg-navy text-body">
 
       <Navbar />
 
       {/* HERO */}
-      <section className="bg-brand-surface py-14 text-brand-ink sm:py-20">
+      <section className="border-b border-border bg-navy py-14 text-body sm:py-20">
         <div className="site-container text-center">
 
           <p className="eyebrow mb-3">Start with a conversation</p>
-          <h1 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl md:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl md:text-5xl">
             Contact Our Legal Experts
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-slate-600">
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-muted">
             Providing authoritative legal counsel for Bangladesh
             Judge Court and High Court jurisdictions.
           </p>
@@ -69,7 +69,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
       {/* MAIN GRID */}
-      <section className="section-space bg-brand-surface">
+      <section className="section-space bg-navy-alt">
         <div className="site-container grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
 
         {/* LEFT SIDE */}
@@ -78,30 +78,30 @@ const handleSubmit = async (e: React.FormEvent) => {
           {/* Chamber Locations */}
           <div className="surface-card p-6">
 
-            <h2 className="mb-6 text-xl font-bold text-brand-navy">
+            <h2 className="mb-6 text-xl font-bold text-heading">
               Chamber Locations
             </h2>
 
             <div className="space-y-6">
 
-              <div className="border-l-2 border-brand-gold pl-4">
-                <h3 className="font-bold text-brand-ink">
+              <div className="border-l border-border pl-4">
+                <h3 className="font-bold text-heading">
                   Bangladesh High Court
                 </h3>
 
-                <p className="mt-1 text-sm leading-6 text-slate-600">
+                <p className="mt-1 text-sm leading-6 text-muted">
                   Chamber No: 8045, Shohrawardi Building <br />
                   Supreme Court Bar Association, Dhaka
                 </p>
               </div>
 
 
-              <div className="border-l-2 border-brand-gold pl-4">
-                <h3 className="font-bold text-brand-ink">
+              <div className="border-l border-border pl-4">
+                <h3 className="font-bold text-heading">
                   Bangladesh Judge Court
                 </h3>
 
-                <p className="mt-1 text-sm leading-6 text-slate-600">
+                <p className="mt-1 text-sm leading-6 text-muted">
                   Ajimunnessa Bhavan 5/1 <br />
                   Kailash Ghosh Lane <br />
                   Kotwali, Dhaka-1100
@@ -114,13 +114,13 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
           {/* Business Hours */}
-          <div className="surface-card bg-white p-6">
+          <div className="surface-card p-6">
 
-            <h2 className="mb-4 text-xl font-bold text-brand-navy">
+            <h2 className="mb-4 text-xl font-bold text-heading">
               Business Hours
             </h2>
 
-            <ul className="space-y-3 text-sm text-slate-700">
+            <ul className="space-y-3 text-sm text-muted">
 
               <li className="flex justify-between">
                 <span>Sat - Wednesday</span>
@@ -132,7 +132,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 <span className="font-semibold">09:00 AM - 04:00 PM</span>
               </li>
 
-              <li className="flex justify-between gap-4 text-slate-500">
+              <li className="flex justify-between gap-4 text-muted">
                 <span>Friday</span>
                 <span className="italic font-semibold">
                   Closed (Emergency Only)
@@ -147,29 +147,29 @@ const handleSubmit = async (e: React.FormEvent) => {
           {/* Direct Contact */}
           <div className="surface-card p-6">
 
-            <h2 className="mb-6 text-xl font-bold text-brand-navy">
+            <h2 className="mb-6 text-xl font-bold text-heading">
               Direct Contact
             </h2>
 
             <div className="space-y-4">
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Phone
                 </p>
 
-                <a className="text-sm font-medium text-brand-navy hover:underline" href="tel:01715353165">
+                <a className="text-sm font-medium text-accent hover:underline" href="tel:01715353165">
                   01715353165
                 </a>
               </div>
 
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Email
                 </p>
 
-                <a className="text-sm font-medium text-brand-navy hover:underline" href="mailto:crajib8844@gmail.com">
+                <a className="text-sm font-medium text-accent hover:underline" href="mailto:crajib8844@gmail.com">
                   crajib8844@gmail.com
                 </a>
               </div>
@@ -184,13 +184,13 @@ const handleSubmit = async (e: React.FormEvent) => {
         {/* RIGHT SIDE FORM */}
         <div className="surface-card overflow-hidden lg:col-span-2">
 
-          <div className="border-b border-slate-200 bg-white p-6 sm:p-8">
+          <div className="border-b border-border bg-navy p-6 sm:p-8">
 
-            <h2 className="text-2xl font-bold tracking-tight text-brand-navy">
+            <h2 className="text-2xl font-bold tracking-tight text-heading">
               Request a Consultation
             </h2>
 
-            <p className="mt-2 leading-7 text-slate-600">
+            <p className="mt-2 leading-7 text-muted">
               Briefly describe your case and we will contact you shortly.
             </p>
 
@@ -202,7 +202,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             <div className="grid md:grid-cols-2 gap-6">
 
               <div>
-                <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-slate-700">
+                <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-heading">
                   Full Name
                 </label>
 
@@ -218,7 +218,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
               <div>
-                <label htmlFor="contact-email" className="mb-2 block text-sm font-semibold text-slate-700">
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-semibold text-heading">
                   Email
                 </label>
 
@@ -238,7 +238,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-      <label htmlFor="contact-subject" className="mb-2 block text-sm font-semibold text-slate-700">
+      <label htmlFor="contact-subject" className="mb-2 block text-sm font-semibold text-heading">
         Legal Matter Type
       </label>
 
@@ -261,7 +261,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-              <label htmlFor="contact-message" className="mb-2 block text-sm font-semibold text-slate-700">
+              <label htmlFor="contact-message" className="mb-2 block text-sm font-semibold text-heading">
                 Case Description
               </label>
 
@@ -284,7 +284,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             </button>
 
           </form>
-        {status && <p role="status" className="px-8 pb-6 text-sm font-semibold text-brand-navy">{status}</p>}
+        {status && <p role="status" className="px-8 pb-6 text-sm font-semibold text-accent">{status}</p>}
         </div>
 
         </div>
@@ -292,7 +292,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
       {/* MAP */}
-      <section className="section-space bg-white">
+      <section className="section-space bg-navy">
 
         <div className="site-container text-center">
 
@@ -301,7 +301,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             Judge Court Chamber Location
           </h2>
 
-          <div className="surface-card h-[300px] overflow-hidden shadow-lg sm:h-[400px]">
+          <div className="surface-card h-[300px] overflow-hidden sm:h-[400px]">
 
             <iframe
               src="https://www.google.com/maps?q=Ajimunnessa+Bhavan+5/1+Kailash+Ghosh+Lane+Dhaka&output=embed"

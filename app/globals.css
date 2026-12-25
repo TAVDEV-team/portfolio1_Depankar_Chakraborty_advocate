@@ -1,29 +1,44 @@
-
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #172033;
+  --navy: #0f2340;
+  --navy-alt: #122847;
+  --content-color: #f7f8fa;
+  --secondary-color: #b8c2d3;
+  --accent-color: #c2a25a;
+  --accent-ink: var(--navy);
+  --border-color: #2c4a75;
+  --field-bg: #f7f8fa;
+  --field-ink: #1e2530;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-brand-navy: #14283f;
-  --color-brand-gold: #b9914b;
-  --color-brand-ink: #172033;
-  --color-brand-muted: #64748b;
-  --color-brand-surface: #f1f5f9;
+  --color-navy: var(--navy);
+  --color-navy-alt: var(--navy-alt);
+  --color-heading: var(--content-color);
+  --color-body: var(--content-color);
+  --color-muted: var(--secondary-color);
+  --color-accent: var(--accent-color);
+  --color-accent-ink: var(--accent-ink);
+  --color-border: var(--border-color);
+  --color-field: var(--field-bg);
+  --color-field-ink: var(--field-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+@layer base {
+  a {
+    color: var(--accent-color);
+  }
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  min-width: 320px;
   overflow-x: hidden;
+  background: var(--navy);
+  color: var(--content-color);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.65;
 }
 
 html {
@@ -37,16 +52,17 @@ iframe {
   max-width: 100%;
 }
 
-img {
-  height: auto;
-}
-
 button,
 a,
 input,
 select,
 textarea {
   -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
 }
 
 .site-container {
@@ -58,10 +74,11 @@ textarea {
 
 .section-space {
   padding-block: 4rem;
+  border-top: 1px solid var(--border-color);
 }
 
 .section-title {
-  color: var(--color-brand-ink);
+  color: var(--content-color);
   font-size: clamp(1.875rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -69,7 +86,7 @@ textarea {
 }
 
 .eyebrow {
-  color: var(--color-brand-gold);
+  color: var(--accent-color);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -78,65 +95,78 @@ textarea {
 }
 
 .surface-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
   border-radius: 0.875rem;
-  background: #fff;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+  background: var(--navy-alt);
+}
+
+.bg-navy-alt {
+  background-color: var(--navy-alt);
+}
+
+.bg-navy .surface-card {
+  background: var(--navy-alt);
+}
+
+.bg-navy-alt .surface-card {
+  background: var(--navy);
 }
 
 .button-primary,
 .button-secondary {
   display: inline-flex;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3rem;
   border-radius: 0.5rem;
   padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  font-weight: 700;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
 }
 
 .button-primary {
-  border: 1px solid var(--color-brand-navy);
-  background: var(--color-brand-navy);
-  color: #fff;
+  border: 1px solid var(--accent-color);
+  background: var(--accent-color);
+  color: var(--accent-ink);
 }
 
 .button-primary:hover {
-  border-color: #203d5d;
-  background: #203d5d;
+  filter: brightness(1.05);
 }
 
 .button-secondary {
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  color: var(--color-brand-navy);
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--content-color);
 }
 
 .button-secondary:hover {
-  border-color: var(--color-brand-gold);
-  background: #fffbf2;
+  border-color: var(--accent-color);
+  color: var(--accent-color);
 }
 
 .form-control {
   width: 100%;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 0.5rem;
-  background: #fff;
+  background: var(--field-bg);
   padding: 0.75rem 0.875rem;
-  color: var(--color-brand-ink);
+  color: var(--field-ink);
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .form-control::placeholder {
-  color: #94a3b8;
+  color: var(--secondary-color);
 }
 
-.form-control:focus {
-  border-color: var(--color-brand-gold);
-  box-shadow: 0 0 0 3px rgb(185 145 75 / 18%);
+.form-control:focus-visible {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
 }
 
 @media (min-width: 640px) {

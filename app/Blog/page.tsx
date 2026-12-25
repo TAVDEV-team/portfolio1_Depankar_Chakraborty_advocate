@@ -5,44 +5,31 @@ import Link from "next/link"
 
 export default function BlogPage() {
   return (
-    <main className="bg-white text-brand-ink antialiased">
+    <main className="bg-navy text-body antialiased">
 
       <Navbar />
 
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-brand-surface py-14 text-brand-ink sm:py-20">
-
-        <div className="absolute inset-0">
-          <Image
-                                                      src="/library.webp"
-                                                      alt="Law library shelves"
-                                                      width={512}
-                                                      height={512}
-                                                      priority
-                                                      sizes="100vw"
-                                                      className="object-cover w-full h-full"
-                                                    />
-        </div>
-        <div aria-hidden="true" className="absolute inset-0 bg-white/90"></div>
+      <section className="border-b border-border bg-navy py-14 text-body sm:py-20">
 
         <div className="site-container relative z-10">
 
-          <span className="eyebrow inline-block rounded-full bg-amber-50 px-4 py-2">
+          <span className="eyebrow inline-block rounded-full border border-border px-4 py-2">
             Featured Insight
           </span>
 
-          <h1 className="mt-6 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-brand-navy sm:text-4xl md:text-5xl lg:text-6xl">
+          <h1 className="mt-6 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-heading sm:text-4xl md:text-5xl lg:text-6xl">
             Navigating New Compliance Standards in Corporate Governance
           </h1>
 
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
             An in-depth analysis of the 2024 regulatory shifts affecting
             multinational corporations and domestic enterprises alike.
           </p>
 
           <Link
             href="/blog/compliance-governance"
-            className="mt-6 inline-flex min-h-12 items-center font-semibold text-brand-navy underline decoration-brand-gold underline-offset-8 transition hover:text-brand-gold"
+            className="mt-6 inline-flex min-h-12 items-center font-semibold text-accent underline underline-offset-8 transition hover:text-heading"
           >
             Read Full Article →
           </Link>
@@ -52,7 +39,7 @@ export default function BlogPage() {
 
 
       {/* BLOG CONTENT */}
-      <section className="section-space bg-brand-surface">
+      <section className="section-space bg-navy-alt">
         <div className="site-container">
 
         <div className="flex flex-col gap-8 lg:flex-row lg:gap-10">
@@ -60,7 +47,7 @@ export default function BlogPage() {
           {/* BLOG POSTS */}
           <div className="space-y-8 lg:w-2/3">
 
-            <h2 className="section-title border-b border-slate-200 pb-5 text-2xl">
+            <h2 className="section-title border-b border-border pb-5 text-2xl">
               Latest Legal Updates
             </h2>
 
@@ -87,16 +74,16 @@ export default function BlogPage() {
                   Family Law • Oct 24, 2023
                 </div>
 
-                <h3 className="text-xl font-bold leading-snug text-brand-ink sm:text-2xl">
+                <h3 className="text-xl font-bold leading-snug text-heading sm:text-2xl">
                   Understanding Asset Division in High-Net-Worth Divorces
                 </h3>
 
-                <p className="leading-7 text-slate-600">
+                <p className="leading-7 text-muted">
                   Exploring the complexities of private equity valuation and
                   international property holdings during marital dissolution.
                 </p>
 
-                <p className="text-sm font-medium text-slate-700">
+                <p className="text-sm font-medium text-muted">
                   Elizabeth Montgomery
                 </p>
 
@@ -127,16 +114,16 @@ export default function BlogPage() {
                   Litigation • Oct 19, 2023
                 </div>
 
-                <h3 className="text-xl font-bold leading-snug text-brand-ink sm:text-2xl">
+                <h3 className="text-xl font-bold leading-snug text-heading sm:text-2xl">
                   The Impact of AI Evidence in Modern Civil Litigation
                 </h3>
 
-                <p className="leading-7 text-slate-600">
+                <p className="leading-7 text-muted">
                   How courts are adapting to AI-generated evidence and the
                   ethical implications for legal practitioners.
                 </p>
 
-                <p className="text-sm font-medium text-slate-700">
+                <p className="text-sm font-medium text-muted">
                   Marcus V. Thorne
                 </p>
 
@@ -159,16 +146,16 @@ export default function BlogPage() {
   <div className="space-y-3 md:w-2/3">
     <div className="eyebrow flex items-center gap-3">
       <span>Real Estate</span>
-      <span aria-hidden="true" className="text-slate-300">•</span>
-      <span className="text-slate-500">Oct 12, 2023</span>
+      <span aria-hidden="true" className="text-muted">•</span>
+      <span className="text-muted">Oct 12, 2023</span>
     </div>
-    <h3 className="text-xl font-bold leading-snug text-brand-ink sm:text-2xl">
+    <h3 className="text-xl font-bold leading-snug text-heading sm:text-2xl">
       Commercial Leasing: Protecting Interests in a Post-Pandemic Market
     </h3>
-    <p className="line-clamp-2 leading-7 text-slate-600">
+    <p className="line-clamp-2 leading-7 text-muted">
       Key clauses to watch in modern commercial lease agreements to ensure flexibility and long-term viability for tenants.
     </p>
-    <p className="text-sm font-medium text-slate-700">Sarah L. Jenkins, Esq.</p>
+    <p className="text-sm font-medium text-muted">Sarah L. Jenkins, Esq.</p>
   </div>
 </article>
 
@@ -180,11 +167,11 @@ export default function BlogPage() {
 
             <div className="surface-card p-6 sm:p-8">
 
-              <h3 className="mb-4 inline-block border-b border-brand-gold pb-2 text-xl font-bold text-brand-navy">
+              <h3 className="mb-4 inline-block border-b border-accent pb-2 text-xl font-bold text-heading">
                 The Legal Brief
               </h3>
 
-              <p className="mb-6 text-sm leading-6 text-slate-600">
+              <p className="mb-6 text-sm leading-6 text-muted">
                 Stay informed with our weekly digest of legal insights.
               </p>
 
@@ -193,7 +180,7 @@ export default function BlogPage() {
                 <input
                   type="email"
                   placeholder="Email Address"
-                  className="form-control text-brand-ink"
+                  className="form-control"
                 />
 
                 <button className="button-primary w-full">
@@ -204,14 +191,14 @@ export default function BlogPage() {
 
               {/* AFTER SIDEBAR: Popular Posts */}
 <div className="space-y-6 mt-12">
-  <h3 className="border-l-4 border-brand-gold pl-4 text-sm font-bold uppercase tracking-[0.16em] text-brand-navy">
+  <h3 className="border-l-4 border-accent pl-4 text-sm font-bold uppercase tracking-[0.16em] text-heading">
     Popular Posts
   </h3>
   <ul className="space-y-6">
     <li>
       <a className="block group" href="https://www.sciencedirect.com/science/article/abs/pii/S1544612316302392">
         <span className="eyebrow">1. Corporate Law</span>
-        <p className="mt-1 text-sm font-semibold text-brand-ink group-hover:text-brand-gold">
+        <p className="mt-1 text-sm font-semibold text-heading group-hover:text-accent">
           Shareholder Rights in Mergers &amp; Acquisitions
         </p>
       </a>
@@ -219,7 +206,7 @@ export default function BlogPage() {
     <li>
       <a className="block group" href="https://www.hrfabrika.com/posts/en/non-compete-clauses-in-employment-law-requirements-and-enforcement">
         <span className="eyebrow">2. Employment Law</span>
-        <p className="mt-1 text-sm font-semibold text-brand-ink group-hover:text-brand-gold">
+        <p className="mt-1 text-sm font-semibold text-heading group-hover:text-accent">
           Non-Compete Clauses: What You Need to Know
         </p>
       </a>
@@ -227,7 +214,7 @@ export default function BlogPage() {
     <li>
       <a className="block group" href="#">
         <span className="eyebrow">3. Intellectual Property</span>
-        <p className="mt-1 text-sm font-semibold text-brand-ink group-hover:text-brand-gold">
+        <p className="mt-1 text-sm font-semibold text-heading group-hover:text-accent">
           Protecting Digital Assets in Global Markets
         </p>
       </a>
@@ -237,15 +224,15 @@ export default function BlogPage() {
 
 {/* Categories */}
 <div className="space-y-4 mt-12">
-  <h3 className="border-l-4 border-brand-gold pl-4 text-sm font-bold uppercase tracking-[0.16em] text-brand-navy">
+  <h3 className="border-l-4 border-accent pl-4 text-sm font-bold uppercase tracking-[0.16em] text-heading">
     Categories
   </h3>
   <div className="flex flex-wrap gap-2">
-    <a className="rounded-md bg-slate-100 px-3 py-2 text-xs font-medium text-brand-navy transition hover:bg-brand-navy hover:text-white" href="#">Corporate Law</a>
-    <a className="rounded-md bg-slate-100 px-3 py-2 text-xs font-medium text-brand-navy transition hover:bg-brand-navy hover:text-white" href="#">Family Law</a>
-    <a className="rounded-md bg-slate-100 px-3 py-2 text-xs font-medium text-brand-navy transition hover:bg-brand-navy hover:text-white" href="#">Litigation</a>
-    <a className="rounded-md bg-slate-100 px-3 py-2 text-xs font-medium text-brand-navy transition hover:bg-brand-navy hover:text-white" href="#">Intellectual Property</a>
-    <a className="rounded-md bg-slate-100 px-3 py-2 text-xs font-medium text-brand-navy transition hover:bg-brand-navy hover:text-white" href="#">Real Estate</a>
+    <a className="rounded-md border border-border px-3 py-2 text-xs font-medium text-muted transition hover:border-accent hover:text-accent" href="#">Corporate Law</a>
+    <a className="rounded-md border border-border px-3 py-2 text-xs font-medium text-muted transition hover:border-accent hover:text-accent" href="#">Family Law</a>
+    <a className="rounded-md border border-border px-3 py-2 text-xs font-medium text-muted transition hover:border-accent hover:text-accent" href="#">Litigation</a>
+    <a className="rounded-md border border-border px-3 py-2 text-xs font-medium text-muted transition hover:border-accent hover:text-accent" href="#">Intellectual Property</a>
+    <a className="rounded-md border border-border px-3 py-2 text-xs font-medium text-muted transition hover:border-accent hover:text-accent" href="#">Real Estate</a>
   </div>
 </div>
 

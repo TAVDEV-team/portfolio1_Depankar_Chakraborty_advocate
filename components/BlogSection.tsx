@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function BlogSection() {
   return (
-    <section className="section-space bg-brand-surface">
+    <section className="section-space bg-navy-alt text-body">
       <div className="site-container">
         <div className="mb-10 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -20,7 +20,7 @@ export default function BlogSection() {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="aspect-video w-full object-cover"
             />
-            <h3 className="p-5 text-lg font-bold text-brand-ink">Labor Law Amendments</h3>
+            <h3 className="p-5 text-lg font-bold text-heading">Labor Law Amendments</h3>
           </article>
 
           <article className="surface-card overflow-hidden">
@@ -32,7 +32,7 @@ export default function BlogSection() {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="aspect-video w-full object-cover"
             />
-            <h3 className="p-5 text-lg font-bold text-brand-ink">Land Registration Guide</h3>
+            <h3 className="p-5 text-lg font-bold text-heading">Land Registration Guide</h3>
           </article>
 
           <article className="surface-card overflow-hidden">
@@ -44,7 +44,7 @@ export default function BlogSection() {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="aspect-video w-full object-cover"
             />
-            <h3 className="p-5 text-lg font-bold text-brand-ink">Intellectual Property</h3>
+            <h3 className="p-5 text-lg font-bold text-heading">Intellectual Property</h3>
           </article>
         </div>
       </div>

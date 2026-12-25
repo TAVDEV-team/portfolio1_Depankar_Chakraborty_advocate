@@ -2,11 +2,11 @@ import Image from "next/image";
 
 export default function CaseStudies() {
   return (
-    <section className="section-space bg-brand-surface">
+    <section className="section-space bg-navy-alt text-body">
       <div className="site-container">
         <div className="mb-10 max-w-2xl sm:mb-12">
           <p className="eyebrow mb-3">Results that matter</p>
-          <h2 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">
             Notable Success Stories
           </h2>
         </div>
@@ -23,8 +23,8 @@ export default function CaseStudies() {
             />
             <div className="p-6 sm:p-8">
               <p className="eyebrow">Constitutional law</p>
-              <h3 className="mt-2 text-2xl font-bold">Rahman vs State</h3>
-              <p className="mt-2 leading-7 text-slate-600">
+              <h3 className="mt-2 text-2xl font-bold text-heading">Rahman vs State</h3>
+              <p className="mt-2 leading-7 text-muted">
                 Landmark constitutional law case.
               </p>
             </div>
@@ -41,8 +41,8 @@ export default function CaseStudies() {
             />
             <div className="p-6 sm:p-8">
               <p className="eyebrow">Corporate matters</p>
-              <h3 className="mt-2 text-2xl font-bold">TechCorp Dispute</h3>
-              <p className="mt-2 leading-7 text-slate-600">
+              <h3 className="mt-2 text-2xl font-bold text-heading">TechCorp Dispute</h3>
+              <p className="mt-2 leading-7 text-muted">
                 Multi-million corporate case victory.
               </p>
             </div>
