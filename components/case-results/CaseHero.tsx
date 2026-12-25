@@ -1,23 +1,32 @@
 import React from "react";
+import Image from "next/image";
 
 const CaseHero: React.FC = () => {
   return (
-    <section className="relative py-24 bg-[url('/case.jpg')] bg-cover bg-center">
+    <section className="relative overflow-hidden bg-brand-surface py-16 sm:py-20">
+      <Image
+        src="/case.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-black/60"></div>
+      <div aria-hidden="true" className="absolute inset-0 bg-white/90"></div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-8 text-center">
-        <span className="text-gray-300 text-sm uppercase tracking-widest">
+      <div className="site-container relative z-10 text-center">
+        <span className="eyebrow">
           Proven Legal Performance
         </span>
 
-        <h1 className="text-5xl md:text-6xl font-bold text-white mt-4 serif-tight">
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-brand-navy sm:text-5xl md:text-6xl">
           Case Results
         </h1>
 
-        <p className="text-gray-300 mt-6 text-lg max-w-2xl mx-auto">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
           Real outcomes from six years of legal practice in the Bangladeshi Judge Court —
           demonstrating strategic advocacy, precision, and consistent client success.
         </p>

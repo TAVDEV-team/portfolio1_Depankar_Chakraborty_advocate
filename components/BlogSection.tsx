@@ -2,62 +2,52 @@ import Image from "next/image";
 
 export default function BlogSection() {
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-white">
-
-      <div className="container mx-auto px-4">
-
-        <h2 className="text-3xl font-bold mb-8 sm:mb-12 text-black">
-          Legal Insights
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
+    <section className="section-space bg-brand-surface">
+      <div className="site-container">
+        <div className="mb-10 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <div>
+            <p className="eyebrow mb-3">Knowledge and perspective</p>
+            <h2 className="section-title">Legal Insights</h2>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article className="surface-card overflow-hidden">
             <Image
-              src="/lawyer3.jpg"
-              alt="Labor Law"
+              src="/lawyer3.webp"
+              alt="Office meeting about labor law amendments"
               width={500}
               height={300}
-              className="rounded mb-4 w-full aspect-video object-cover"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="aspect-video w-full object-cover"
             />
+            <h3 className="p-5 text-lg font-bold text-brand-ink">Labor Law Amendments</h3>
+          </article>
 
-            <h4 className="font-bold text-black">
-              Labor Law Amendments
-            </h4>
-          </div>
-
-          <div>
+          <article className="surface-card overflow-hidden">
             <Image
-              src="/lawyer4.jpeg"
-              alt="Land Registration"
-              width={500}
-              height={300}
-              className="rounded mb-4"
+              src="/lawyer4.webp"
+              alt="Legal professional reviewing a land registration document"
+              width={1000}
+              height={550}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="aspect-video w-full object-cover"
             />
+            <h3 className="p-5 text-lg font-bold text-brand-ink">Land Registration Guide</h3>
+          </article>
 
-            <h4 className="font-bold text-black">
-              Land Registration Guide
-            </h4>
-          </div>
-
-          <div>
+          <article className="surface-card overflow-hidden">
             <Image
               src="/lawyer.webp"
-              alt="Intellectual Property"
+              alt="Legal documents representing intellectual property"
               width={500}
               height={300}
-              className="rounded mb-4"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="aspect-video w-full object-cover"
             />
-
-            <h4 className="font-bold text-black">
-              Intellectual Property
-            </h4>
-          </div>
-
+            <h3 className="p-5 text-lg font-bold text-brand-ink">Intellectual Property</h3>
+          </article>
         </div>
-
       </div>
-
     </section>
   );
 }

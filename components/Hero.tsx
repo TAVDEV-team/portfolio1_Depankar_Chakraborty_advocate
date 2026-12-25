@@ -5,72 +5,61 @@ import Image from "next/image"
 
 export default function Hero() {
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-white">
-
-      <div className="container mx-auto px-4">
-
-        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-
-          <div className="w-full lg:w-1/2 space-y-5 sm:space-y-8 text-center lg:text-left">
-
-            <div className="inline-block text-blue-900 text-sm font-semibold bg-sky-100/60 px-4 py-1 rounded-full">
+    <section className="section-space bg-white">
+      <div className="site-container">
+        <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-16">
+          <div className="w-full space-y-6 text-center lg:w-1/2 lg:text-left">
+            <div className="eyebrow inline-flex rounded-full bg-amber-50 px-4 py-2">
               Expert Legal Counsel in Bangladesh
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-black">
+            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-brand-navy sm:text-5xl lg:text-6xl">
             Justice for the{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-blue-500">
+            <span className="text-brand-gold">
               Common Man
             </span>{" "}
             &{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-blue-800">
+            <span className="text-brand-navy">
               Corporation
             </span>
           </h1>
 
-            <p className="text-slate-600">
+            <p className="text-lg leading-8 text-slate-700">
             Professional legal services across the High Court and Supreme Court
             of Bangladesh.
           </p>
 
-          <p className="text-slate-600 mt-2">
-            Providing trustworthy and authoritative legal services for over 6+ years 
+          <p className="leading-7 text-slate-600">
+            Providing trustworthy and authoritative legal services for more than six years
             in civil, criminal, income tax, and company matters across the Judge Court 
             and High Court in Bangladesh.
           </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-
-            <Link href="/Contact" className="w-full sm:w-auto bg-blue-800 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-semibold hover:bg-blue-950 transition">
-              Request Consultation →
+            <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row sm:gap-4 lg:justify-start">
+            <Link href="/Contact" className="button-primary w-full sm:w-auto">
+              Request a consultation <span aria-hidden="true">→</span>
             </Link>
-
-            <Link href="/case-results" className="w-full sm:w-auto bg-white text-blue-900 border border-blue-900 px-6 sm:px-8 py-3.5 sm:py-4 rounded-lg font-semibold hover:bg-blue-50 transition">
+            <Link href="/case-results" className="button-secondary w-full sm:w-auto">
               View Success Stories
             </Link>
-
           </div>
-
           </div>
 
           <div className="w-full lg:w-1/2">
-
-            <div className="rounded-2xl h-72 sm:h-[420px] lg:h-[500px] overflow-hidden">
+            <div className="relative h-80 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/10 sm:h-[420px] lg:h-[520px]">
             <Image
-              src="/rajib1.jpg"
-              alt="Advocate Rajib"
-              width={500}
-              height={500}
-              className="object-cover w-full h-full"
+              src="/Rajib.webp"
+              alt="Advocate Depankar Chakraborty"
+              width={960}
+              height={1280}
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="h-full w-full object-cover object-[center_30%]"
             />
           </div>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

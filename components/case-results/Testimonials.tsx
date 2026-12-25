@@ -24,13 +24,14 @@ const testimonials: Testimonial[] = [
 
 const Testimonials = () => {
   return (
-    <section className="py-24 bg-surface-container-low bg-gray-800">
-      <div className="max-w-6xl mx-auto px-8 text-center">
-        <h2 className="text-4xl font-bold text-primary serif-tight mb-12">
+    <section className="section-space bg-brand-surface">
+      <div className="site-container text-center">
+        <p className="eyebrow mb-3">Client experiences</p>
+        <h2 className="mb-10 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
           Client Testimonials
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid gap-5 md:grid-cols-3">
           {testimonials.map((t: Testimonial, i: number) => (
             <motion.div
               key={i}
@@ -38,15 +39,17 @@ const Testimonials = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.2 }}
               viewport={{ once: true }}
-              className="bg-white p-8 rounded-xl shadow-sm"
+              className="surface-card h-full p-7 text-left"
             >
-              <p className="text-on-surface-variant text-gray-600 italic">
+
+              <span aria-hidden="true" className="text-3xl leading-none text-brand-gold">“</span>
+              <p className="mt-2 leading-7 text-slate-600">
                 “{t.text}”
               </p>
 
-              <h4 className="mt-4 font-semibold text-blue-800">
+              <h3 className="mt-5 border-t border-slate-100 pt-4 font-semibold text-brand-navy">
                 — {t.name}
-              </h4>
+              </h3>
             </motion.div>
           ))}
         </div>

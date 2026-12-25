@@ -4,8 +4,7 @@ import { useState } from "react";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 
 export default function Contact() {
-  const [category, setCategory] = useState("");
-   const [form, setForm] = useState({ name: '', email: '', message: '',subject:'' });
+  const [form, setForm] = useState({ name: '', email: '', message: '',subject:'' });
   const [status, setStatus] = useState('');
 
   const handleChange = (
@@ -47,31 +46,33 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-white">
-      <div className="container mx-auto px-4">
-
-        <div className="grid md:grid-cols-2 gap-16">
+    <section className="section-space bg-brand-surface">
+      <div className="site-container">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
 
           {/* LEFT SIDE - CONTACT INFO */}
 <div className="space-y-8">
 
-  <h2 className="text-3xl font-bold text-black">
+  <div>
+  <p className="eyebrow mb-3">We are here to help</p>
+  <h2 className="section-title">
     Get in Touch
   </h2>
+  </div>
 
-  <p className="text-gray-600 leading-relaxed">
+  <p className="max-w-xl leading-7 text-slate-600">
     What would you like to share with us? If you&apos;d like to contact us with
     questions or suggestions, we would love to hear from you. If you have
     a comment about this website, you can also send us your feedback.
   </p>
 
-  <div className="space-y-6 text-gray-700">
+  <div className="space-y-6 text-slate-700">
 
     {/* Judge Court */}
     <div className="flex gap-4">
-      <FaMapMarkerAlt className="text-blue-800 text-xl mt-1" />
+      <FaMapMarkerAlt aria-hidden="true" className="mt-1 text-xl text-brand-gold" />
       <div>
-        <h4 className="font-semibold text-black border-b-2 border-blue-700 inline-block pb-1">
+        <h4 className="mb-2 inline-block border-b-2 border-brand-gold pb-1 font-semibold text-brand-navy">
           Judge Court Chamber :
         </h4>
         <p>
@@ -84,9 +85,9 @@ const handleSubmit = async (e: React.FormEvent) => {
 
     {/* High Court */}
     <div className="flex gap-4">
-      <FaMapMarkerAlt className="text-blue-800 text-xl mt-1" />
+      <FaMapMarkerAlt aria-hidden="true" className="mt-1 text-xl text-brand-gold" />
       <div>
-        <h4 className="font-semibold text-black border-b-2 border-blue-700 inline-block pb-1">
+        <h4 className="mb-2 inline-block border-b-2 border-brand-gold pb-1 font-semibold text-brand-navy">
           High Court Chamber :
         </h4>
         <p>
@@ -101,12 +102,12 @@ const handleSubmit = async (e: React.FormEvent) => {
     <div className="space-y-2">
 
       <div className="flex items-center gap-3">
-        <FaPhoneAlt className="text-blue-800" />
+        <FaPhoneAlt aria-hidden="true" className="text-brand-gold" />
         <p><strong>Mobile:</strong> 01715353165</p>
       </div>
 
       <div className="flex items-center gap-3">
-        <FaEnvelope className="text-blue-800" />
+        <FaEnvelope aria-hidden="true" className="text-brand-gold" />
         <p><strong>Email:</strong> crajib8844@gmail.com</p>
       </div>
 
@@ -117,23 +118,23 @@ const handleSubmit = async (e: React.FormEvent) => {
 </div>
 
           {/* RIGHT SIDE - FORM */}
-          <div>
+          <div className="surface-card p-6 sm:p-8">
 
-            <h2 className="text-3xl font-bold mb-8 text-black">
+            <h2 className="mb-8 text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
               Send us a Message
             </h2>
 
-            <form className="p-6 space-y-6" onSubmit={handleSubmit}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
 
             <div className="grid md:grid-cols-2 gap-6">
 
               <div>
-                <label className="block text-sm font-semibold mb-1 text-gray-500">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Full Name
                 </label>
 
                 <input
-                    className="w-full border rounded-md p-3 text-gray-500"
+                    className="form-control"
                     placeholder="Your name"
                     name="name"
                     value={form.name}
@@ -143,12 +144,12 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
               <div>
-                <label className="block text-sm font-semibold mb-1 text-gray-600">
+                <label className="mb-2 block text-sm font-semibold text-slate-700">
                   Email
                 </label>
 
               <input
-                className="w-full border rounded-md p-3 text-gray-500"
+                className="form-control"
                 placeholder="name@mail.com"
                 name="email"
                 value={form.email}
@@ -161,7 +162,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-      <label className="block text-sm font-semibold mb-1 text-gray-600">
+      <label className="mb-2 block text-sm font-semibold text-slate-700">
         Legal Matter Type
       </label>
 
@@ -169,7 +170,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         name="subject"
         value={form.subject}
         onChange={handleChange}
-        className="w-full border rounded-md p-3 text-gray-500"
+        className="form-control"
       >
         <option value="">Select Case Type</option>
         <option value="Civil">Civil</option>
@@ -183,13 +184,13 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-              <label className="block text-sm font-semibold mb-1 text-gray-600">
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Case Description
               </label>
 
               <textarea
               rows={5}
-              className="w-full border rounded-md p-3 text-gray-500"
+              className="form-control"
               placeholder="Briefly describe your case..."
               name="message"
               value={form.message}
@@ -200,12 +201,12 @@ const handleSubmit = async (e: React.FormEvent) => {
             </div>
 
 
-            <button type="submit" className="bg-blue-900 text-white px-10 py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
+            <button type="submit" className="button-primary w-full sm:w-auto">
               Submit Request
             </button>
 
           </form>
-        {status && <p className="mt-4 text-yellow-700 font-bold  px-8">{status}</p>}
+        {status && <p role="status" className="mt-4 text-sm font-semibold text-brand-navy">{status}</p>}
 
           </div>
 

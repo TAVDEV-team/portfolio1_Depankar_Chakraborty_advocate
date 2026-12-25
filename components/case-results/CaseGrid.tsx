@@ -6,15 +6,16 @@ import CaseCard from "./CaseCard";
 
 const CaseGrid: React.FC = () => {
   return (
-    <section className="py-24 bg-surface">
-      <div className="max-w-7xl mx-auto px-8">
+    <section className="section-space bg-brand-surface">
+      <div className="site-container">
         
         {/* Heading */}
-        <div className="mb-12">
-          <h2 className="text-4xl font-bold text-black serif-tight">
+        <div className="mb-10 max-w-3xl">
+          <p className="eyebrow mb-3">Selected matters</p>
+          <h2 className="section-title">
             Representative Case Results
           </h2>
-          <p className="text-on-surface-variant mt-4 max-w-2xl text-gray-700">
+          <p className="mt-4 max-w-2xl leading-7 text-slate-600">
             A selection of recent legal outcomes demonstrating successful advocacy across civil,
             criminal, and corporate matters.
           </p>
@@ -33,7 +34,7 @@ const CaseGrid: React.FC = () => {
               },
             },
           }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
         >
           {cases.map((caseItem: Case) => (
             <CaseCard key={caseItem.slug} caseItem={caseItem} />

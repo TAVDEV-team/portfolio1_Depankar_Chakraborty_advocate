@@ -32,9 +32,13 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="p-8 max-w-xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6">Contact Me</h1>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <main className="min-h-screen bg-brand-surface px-4 py-12 sm:py-20">
+      <div className="surface-card mx-auto max-w-xl p-6 sm:p-10">
+      <p className="eyebrow mb-3">Get in touch</p>
+      <h1 className="section-title mb-8">Contact the Advocate</h1>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <label className="space-y-2 text-sm font-semibold text-slate-700">
+          <span>Your name</span>
         <input
           type="text"
           name="name"
@@ -42,8 +46,11 @@ export default function ContactPage() {
           value={form.name}
           onChange={handleChange}
           required
-          className="border p-2 rounded"
+          className="form-control"
         />
+        </label>
+        <label className="space-y-2 text-sm font-semibold text-slate-700">
+          <span>Email address</span>
         <input
           type="email"
           name="email"
@@ -51,21 +58,26 @@ export default function ContactPage() {
           value={form.email}
           onChange={handleChange}
           required
-          className="border p-2 rounded"
+          className="form-control"
         />
+        </label>
+        <label className="space-y-2 text-sm font-semibold text-slate-700">
+          <span>Message</span>
         <textarea
           name="message"
           placeholder="Your Message"
           value={form.message}
           onChange={handleChange}
           required
-          className="border p-2 rounded h-32"
+          className="form-control min-h-32"
         />
-        <button type="submit" className="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800">
+        </label>
+        <button type="submit" className="button-primary">
           Send
         </button>
       </form>
-      {status && <p className="mt-4">{status}</p>}
+      {status && <p role="status" className="mt-4 text-sm font-semibold text-brand-navy">{status}</p>}
+      </div>
     </main>
   );
 }

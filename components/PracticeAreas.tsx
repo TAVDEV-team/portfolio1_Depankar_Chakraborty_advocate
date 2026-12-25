@@ -5,68 +5,72 @@ import { FaBalanceScale, FaGavel, FaFileInvoiceDollar, FaBuilding } from "react-
 
 export default function PracticeAreas() {
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-white">
-      <div className="container mx-auto px-4">
+    <section className="section-space bg-white">
+      <div className="site-container">
+        <div className="relative mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+          <p className="eyebrow mb-3">
+            Trusted counsel. Focused advocacy.
+          </p>
 
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10 sm:mb-16 text-black">
-          Practice Areas
-        </h2>
+          <h2 className="section-title">
+            Practice Areas
+          </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
+            Clear, dependable legal representation for individuals and businesses across Bangladesh.
+          </p>
+        </div>
 
-          {/* Civil Law */}
-          <div className="p-8 bg-gray-100 rounded-xl flex flex-col items-start gap-4 hover:shadow-lg transition">
-            <FaBalanceScale className="text-blue-800 text-4xl" />
-            <h4 className="text-xl font-bold text-black">Civil Law</h4>
-            <p className="text-gray-600">
+        <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          <div className="surface-card group flex h-full flex-col items-start gap-4 border-t-2 border-t-brand-gold p-7 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20">
+            <div className="rounded-lg bg-amber-50 p-3">
+              <FaBalanceScale aria-hidden="true" className="text-2xl text-brand-navy" />
+            </div>
+            <h3 className="text-xl font-bold text-brand-ink">Civil Law</h3>
+            <p className="text-sm leading-6 text-brand-muted">
               Property disputes, contracts, and civil litigation.
             </p>
-            <Link href="/Practice_Areas">
-            <p className="text-blue-700 font-semibold cursor-pointer hover:underline">
-              Learn More →
-            </p>
-          </Link>
+            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-brand-navy hover:text-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+              Learn more <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
-          {/* Criminal Law */}
-          <div className="p-8 bg-gray-100 rounded-xl flex flex-col items-start gap-4 hover:shadow-lg transition">
-            <FaGavel className="text-blue-800 text-4xl" />
-            <h4 className="text-xl font-bold text-black">Criminal Defense</h4>
-            <p className="text-gray-600">
+          <div className="surface-card group flex h-full flex-col items-start gap-4 border-t-2 border-t-brand-gold p-7 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20">
+            <div className="rounded-lg bg-amber-50 p-3">
+              <FaGavel aria-hidden="true" className="text-2xl text-brand-navy" />
+            </div>
+            <h3 className="text-xl font-bold text-brand-ink">Criminal Defense</h3>
+            <p className="text-sm leading-6 text-brand-muted">
               Strong defense for criminal cases.
             </p>
-            <Link href="/Practice_Areas">
-            <p className="text-blue-700 font-semibold cursor-pointer hover:underline">
-              Learn More →
-            </p>
+            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-brand-navy hover:text-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+              Learn more <span aria-hidden="true">→</span>
             </Link>
           </div>
 
-          {/* Income Tax */}
-          <div className="p-8 bg-gray-100 rounded-xl flex flex-col items-start gap-4 hover:shadow-lg transition">
-            <FaFileInvoiceDollar className="text-blue-800 text-4xl" />
-            <h4 className="text-xl font-bold text-black">Income Tax</h4>
-            <p className="text-gray-600">
+          <div className="surface-card group flex h-full flex-col items-start gap-4 border-t-2 border-t-brand-gold p-7 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20">
+            <div className="rounded-lg bg-amber-50 p-3">
+              <FaFileInvoiceDollar aria-hidden="true" className="text-2xl text-brand-navy" />
+            </div>
+            <h3 className="text-xl font-bold text-brand-ink">Income Tax</h3>
+            <p className="text-sm leading-6 text-brand-muted">
               Tax planning, compliance, and dispute resolution.
             </p>
-            <Link href="/Practice_Areas">
-            <p className="text-blue-700 font-semibold cursor-pointer hover:underline">
-              Learn More →
-            </p>
+            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-brand-navy hover:text-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+              Learn more <span aria-hidden="true">→</span>
             </Link>
           </div>
 
-          {/* Company Matters */}
-          <div className="p-8 bg-gray-100 rounded-xl flex flex-col items-start gap-4 hover:shadow-lg transition">
-            <FaBuilding className="text-blue-800 text-4xl" />
-            <h4 className="text-xl font-bold text-black">Company Matters</h4>
-            <p className="text-gray-600">
+          <div className="surface-card group flex h-full flex-col items-start gap-4 border-t-2 border-t-brand-gold p-7 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20">
+            <div className="rounded-lg bg-amber-50 p-3">
+              <FaBuilding aria-hidden="true" className="text-2xl text-brand-navy" />
+            </div>
+            <h3 className="text-xl font-bold text-brand-ink">Company Matters</h3>
+            <p className="text-sm leading-6 text-brand-muted">
               Corporate registration, compliance, and advisory.
             </p>
-            <Link href="/Practice_Areas">
-            <p className="text-blue-700 font-semibold cursor-pointer hover:underline">
-              Learn More →
-            </p>
+            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-brand-navy hover:text-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">
+              Learn more <span aria-hidden="true">→</span>
             </Link>
           </div>
 

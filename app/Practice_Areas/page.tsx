@@ -1,6 +1,7 @@
 
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 
@@ -89,23 +90,27 @@ export default function PracticeAreas() {
 
       {/* Hero Section */}
       <section
-        className="py-14 sm:py-20 lg:py-24 text-center text-white"
-        style={{
-          background:
-            "linear-gradient(rgba(15,23,42,0.9), rgba(15,23,42,0.85)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+        className="relative overflow-hidden bg-brand-surface py-14 text-center text-brand-ink sm:py-20 lg:py-24"
       >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <Image
+          src="/practice-areas.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-white/90"></div>
+        <div className="site-container relative z-10">
 
-          <h1           className="text-3xl sm:text-4xl md:text-5xl font-serif mb-4">
+          <p className="eyebrow mb-3">Focused legal representation</p>
+          <h1 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl md:text-5xl">
             Our Practice Areas
           </h1>
 
-          <div className="h-1 w-20 bg-amber-500 mx-auto mb-6"></div>
+          <div className="mx-auto mb-6 mt-4 h-1 w-16 rounded-full bg-brand-gold"></div>
 
-          <p className="text-slate-300 text-lg leading-relaxed">
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600">
             Providing strategic legal counsel and dedicated representation
             across diverse legal matters with professionalism and integrity.
           </p>
@@ -115,32 +120,33 @@ export default function PracticeAreas() {
 
 
       {/* Practice Areas Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <section className="section-space bg-brand-surface">
+        <div className="site-container">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 
           {areas.map((area) => (
             <div
               key={area.title}
-              className="bg-white p-8 border border-slate-200 shadow-sm hover:shadow-md transition duration-300"
+              className="surface-card p-7 transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-8"
             >
 
-              <div className="mb-6 flex items-center justify-center w-16 h-16 bg-slate-100 rounded-full text-slate-700">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-amber-50 text-brand-navy">
                 {area.icon}
               </div>
 
-              <h3 className="text-2xl font-bold mb-4 text-slate-900 font-serif">
+              <h3 className="mb-4 text-2xl font-bold tracking-tight text-brand-navy">
                 {area.title}
               </h3>
 
-              <p className="text-slate-600 leading-relaxed">
+              <p className="leading-7 text-slate-600">
                 {area.desc}
               </p>
 
-              <ul className="mt-6 space-y-2 text-sm text-slate-500">
+              <ul className="mt-6 space-y-2 border-t border-slate-100 pt-5 text-sm text-slate-600">
                 {area.points.map((point) => (
                   <li key={point} className="flex items-center">
-                    <span className="w-1.5 h-1.5 bg-amber-500 rounded-full mr-2"></span>
+                    <span aria-hidden="true" className="mr-3 h-1.5 w-1.5 rounded-full bg-brand-gold"></span>
                     {point}
                   </li>
                 ))}
@@ -150,36 +156,37 @@ export default function PracticeAreas() {
           ))}
 
         </div>
-
+        </div>
       </section>
 
 
       {/* CTA Section */}
-      <section className="bg-slate-900 text-white py-12 sm:py-16 lg:py-20 px-4 sm:px-6 text-center">
+      <section className="section-space bg-white text-center">
 
-        <div className="max-w-4xl mx-auto">
+        <div className="site-container">
 
-          <h2 className="text-3xl font-bold mb-6">
+          <p className="eyebrow mb-3">Start with a conversation</p>
+          <h2 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
             Need Legal Assistance?
           </h2>
 
-          <p className="text-slate-400 mb-10 text-lg">
-            Our experienced legal professionals are ready to assist you.
+          <p className="mx-auto mb-10 mt-4 max-w-2xl text-lg leading-7 text-slate-600">
+            Advocate Depankar Chakraborty is ready to assist you.
             Schedule a confidential consultation today.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
 
             <a
               href="tel:01715353165"
-              className="px-8 py-3 border border-amber-500 text-amber-500 font-medium rounded-sm hover:bg-amber-500 hover:text-slate-900 transition"
+              className="button-secondary"
             >
               Call Now
             </a>
 
             <Link
               href="/Contact"
-              className="px-8 py-3 bg-amber-500 text-slate-900 font-bold rounded-sm hover:bg-amber-400 transition uppercase tracking-wider text-sm"
+              className="button-primary border-brand-gold bg-brand-gold text-brand-navy hover:border-amber-300 hover:bg-amber-300"
             >
               Book Appointment
             </Link>

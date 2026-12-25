@@ -26,28 +26,35 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-gray-200">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-10 text-black">
-          Common Questions
-        </h2>
+    <section className="section-space bg-white">
+      <div className="site-container">
+        <div className="mb-10 max-w-2xl">
+          <p className="eyebrow mb-3">Answers before you begin</p>
+          <h2 className="section-title">Common Questions</h2>
+        </div>
 
-        <div className="space-y-4">
+        <div className="mx-auto max-w-3xl space-y-3">
           {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="bg-white text-black p-4 sm:p-6 rounded shadow cursor-pointer"
-              onClick={() => toggleFAQ(index)}
-            >
-              <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">{faq.question}</h3>
-                <span className="text-2xl font-bold">
+            <div key={faq.question} className="surface-card overflow-hidden">
+              <button
+                type="button"
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
+                className="flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
+                onClick={() => toggleFAQ(index)}
+              >
+                <span className="text-base font-semibold text-brand-ink sm:text-lg">{faq.question}</span>
+                <span aria-hidden="true" className="text-2xl font-normal text-brand-gold">
                   {openIndex === index ? "-" : "+"}
                 </span>
-              </div>
-              {openIndex === index && (
-                <p className="mt-4 text-gray-700">{faq.answer}</p>
-              )}
+              </button>
+              <p
+                id={`faq-answer-${index}`}
+                hidden={openIndex !== index}
+                className="px-5 pb-5 leading-7 text-slate-600 sm:px-6 sm:pb-6"
+              >
+                {faq.answer}
+              </p>
             </div>
           ))}
         </div>

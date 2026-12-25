@@ -2,60 +2,53 @@ import Image from "next/image";
 
 export default function CaseStudies() {
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-slate-900 text-white">
-
-      <div className="container mx-auto px-4">
-
-        <h2 className="text-3xl sm:text-4xl font-bold mb-10 sm:mb-16">
-          Notable Success Stories
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
-
-          <div className="space-y-4">
-
-            <Image
-              src="/lawyer.webp"
-              alt="Lawyer case"
-              width={600}
-              height={400}
-              className="rounded w-full h-auto aspect-video object-cover"
-            />
-
-            <h4 className="text-2xl font-bold">
-              Rahman vs State
-            </h4>
-
-            <p className="text-slate-300">
-              Landmark constitutional law case.
-            </p>
-
-          </div>
-
-          <div className="space-y-4">
-
-            <Image
-              src="/images.jpeg"
-              alt="Corporate case"
-              width={600}
-              height={400}
-              className="rounded"
-            />
-
-            <h4 className="text-2xl font-bold">
-              TechCorp Dispute
-            </h4>
-
-            <p className="text-slate-300">
-              Multi-million corporate case victory.
-            </p>
-
-          </div>
-
+    <section className="section-space bg-brand-surface">
+      <div className="site-container">
+        <div className="mb-10 max-w-2xl sm:mb-12">
+          <p className="eyebrow mb-3">Results that matter</p>
+          <h2 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+            Notable Success Stories
+          </h2>
         </div>
 
-      </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <article className="surface-card overflow-hidden">
+            <Image
+              src="/lawyer.webp"
+              alt="Legal documents and gavel representing constitutional law"
+              width={600}
+              height={400}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="aspect-video w-full object-cover"
+            />
+            <div className="p-6 sm:p-8">
+              <p className="eyebrow">Constitutional law</p>
+              <h3 className="mt-2 text-2xl font-bold">Rahman vs State</h3>
+              <p className="mt-2 leading-7 text-slate-600">
+                Landmark constitutional law case.
+              </p>
+            </div>
+          </article>
 
+          <article className="surface-card overflow-hidden">
+            <Image
+              src="/lawyer4.webp"
+              alt="Corporate lawyers reviewing a business matter"
+              width={1000}
+              height={550}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="aspect-video w-full object-cover"
+            />
+            <div className="p-6 sm:p-8">
+              <p className="eyebrow">Corporate matters</p>
+              <h3 className="mt-2 text-2xl font-bold">TechCorp Dispute</h3>
+              <p className="mt-2 leading-7 text-slate-600">
+                Multi-million corporate case victory.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   );
 }

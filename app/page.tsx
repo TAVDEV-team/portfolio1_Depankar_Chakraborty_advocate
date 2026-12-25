@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar"
 import Hero from "@/components/Hero"
 import About from "@/components/About"
 import PracticeAreas from "@/components/PracticeAreas"
-import CaseStudies from "@/components/CaseStudies"
 import BlogSection from "@/components/BlogSection"
 import FAQ from "@/components/FAQ"
 import Contact from "@/components/Contact"
@@ -15,7 +14,7 @@ export default function Home() {
       <Hero />
       <About />
       <PracticeAreas />
-      <CaseStudies />
+      {/* <CaseStudies /> */}
       <BlogSection />
       <FAQ />
       <Contact />
