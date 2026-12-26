@@ -4,6 +4,8 @@ export type TeamMember = {
   role: string;
   summary: string;
   experience: string;
+  email: string;
+  phone: string;
   image: string;
   bio: string[];
   expertise: string[];
@@ -18,6 +20,8 @@ export const teamMembers: TeamMember[] = [
     summary:
       "Commercial contracts, shareholder disputes, and domestic arbitration.",
     experience: "14 Yrs Experience",
+    email: "ananya.sen@example.com",
+    phone: "01715353165",
     image: "/lawyer1.webp",
     bio: [
       "Adv. Ananya Sen advises corporate clients on commercial contracts, governance issues, and dispute strategy.",
@@ -33,6 +37,8 @@ export const teamMembers: TeamMember[] = [
     summary:
       "Civil title suits, partition actions, land claims, and injunctions.",
     experience: "11 Yrs Experience",
+    email: "rohan.mukherjee@example.com",
+    phone: "01715353165",
     image: "/lawyer5.jpg",
     bio: [
       "Adv. Rohan Mukherjee represents clients in civil title, partition, land acquisition, and specific relief matters.",
@@ -48,6 +54,8 @@ export const teamMembers: TeamMember[] = [
     summary:
       "Probate, succession, matrimonial settlements, and constitutional writs.",
     experience: "8 Yrs Experience",
+    email: "meera.chatterjee@example.com",
+    phone: "01715353165",
     image: "/lawyer4.webp",
     bio: [
       "Adv. Meera Chatterjee assists clients with probate, succession planning, matrimonial settlements, and constitutional writ matters.",
@@ -63,6 +71,8 @@ export const teamMembers: TeamMember[] = [
     summary:
       "Case preparation, legal research, document review, and client briefings.",
     experience: "4 Yrs Experience",
+    email: "nadia.rahman@example.com",
+    phone: "01715353165",
     image: "/lawyer.webp",
     bio: [
       "Adv. Nadia Rahman supports civil and family litigation through legal research, document preparation, and detailed case review.",
