@@ -12,9 +12,8 @@ export default function Footer() {
             </h3>
 
             <p className="text-sm leading-relaxed text-muted">
-              Providing trusted legal services across Bangladesh with over
-              6 years of professional experience in civil, criminal,
-              income tax and company matters.
+              Providing legal services across Bangladesh in civil, criminal,
+              income tax, and company matters.
             </p>
           </div>
 

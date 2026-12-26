@@ -1,195 +1,216 @@
-
 "use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar"
-import Footer from "@/components/Footer"
+import {
+  FaBalanceScale,
+  FaBuilding,
+  FaFileInvoiceDollar,
+  FaGavel,
+} from "react-icons/fa";
+import type { IconType } from "react-icons";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+type PracticeArea = {
+  id: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  eyebrow: string;
+  detail: string;
+  matters: string[];
+  action: string;
+  Icon: IconType;
+};
+
+const practiceAreas: PracticeArea[] = [
+  {
+    id: "civil",
+    title: "Civil Law",
+    subtitle: "Property, Contracts & Litigation",
+    summary:
+      "Support with property disputes, contract enforcement, injunctions, and civil court proceedings.",
+    eyebrow: "Civil Law & Litigation",
+    detail:
+      "We represent clients in civil disputes and help them understand their legal options at every stage, from reviewing documents and preparing claims to court representation and appeals.",
+    matters: [
+      "Property, ownership, and inheritance disputes",
+      "Contract enforcement and money recovery",
+      "Injunctions and other civil remedies",
+      "Civil suits, appeals, and revision matters",
+    ],
+    action: "Discuss a Civil Law Matter",
+    Icon: FaBalanceScale,
+  },
+  {
+    id: "criminal",
+    title: "Criminal Defense",
+    subtitle: "Bail, Trial & Criminal Appeals",
+    summary:
+      "Legal representation and defense through investigation, bail proceedings, trial, and appeal.",
+    eyebrow: "Criminal Law",
+    detail:
+      "We advise and represent clients facing criminal allegations, explain the legal process, and prepare a defense for the relevant stage of the case.",
+    matters: [
+      "Bail and pre-trial applications",
+      "Defense representation during trial",
+      "Criminal complaints and case proceedings",
+      "Criminal appeals and related applications",
+    ],
+    action: "Discuss a Criminal Matter",
+    Icon: FaGavel,
+  },
+  {
+    id: "income-tax",
+    title: "Income Tax",
+    subtitle: "Tax Advice, Assessment & Appeals",
+    summary:
+      "Guidance with individual and business tax matters, assessment proceedings, compliance, and disputes.",
+    eyebrow: "Income Tax Matters",
+    detail:
+      "We help individuals and businesses navigate income tax requirements, respond to assessment issues, and pursue available remedies when a tax matter is disputed.",
+    matters: [
+      "Income tax advice and compliance",
+      "Assistance with assessment proceedings",
+      "Tax notices and dispute responses",
+      "Tax appeals and related representation",
+    ],
+    action: "Discuss a Tax Matter",
+    Icon: FaFileInvoiceDollar,
+  },
+  {
+    id: "company",
+    title: "Company Matters",
+    subtitle: "Corporate Advice & Compliance",
+    summary:
+      "Legal assistance for company formation, business agreements, shareholder issues, and regulatory obligations.",
+    eyebrow: "Company & Commercial Law",
+    detail:
+      "We provide legal support for companies and business owners on corporate documentation, governance, compliance, and disputes that arise during business operations.",
+    matters: [
+      "Company formation and corporate documentation",
+      "Shareholder and director disputes",
+      "Commercial contracts and agreements",
+      "Corporate compliance and advisory",
+    ],
+    action: "Discuss a Company Matter",
+    Icon: FaBuilding,
+  },
+];
 
 export default function PracticeAreas() {
-
-  const areas = [
-    {
-      title: "Civil Litigation",
-      desc: "Comprehensive representation for property disputes, contract enforcement, family law, and tort claims. We focus on protecting your rights and securing equitable resolutions through mediation or court proceedings.",
-      points: [
-        "Property & Real Estate",
-        "Contractual Disputes",
-        "Inheritance & Succession",
-      ],
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.5"
-          />
-        </svg>
-      ),
-    },
-    {
-      title: "Criminal Defense",
-      desc: "Robust defense strategies for white-collar crimes, financial fraud, and complex criminal litigation. Our team ensures due process and provides vigorous advocacy at every stage of the legal system.",
-      points: ["White Collar Crimes", "Bail & Trial Advocacy", "Appellate Practice"],
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.5"
-          />
-          <circle cx="12" cy="12" r="2" strokeWidth="2" />
-        </svg>
-      ),
-    },
-    {
-      title: "Income Tax",
-      desc: "Expert tax planning and litigation services for individuals and corporations. We handle assessment proceedings, appeals before tribunals, and advisory on complex tax matters.",
-      points: [
-        "Tax Planning & Advisory",
-        "Search & Seizure Cases",
-        "Tax Appeals",
-      ],
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.5"
-          />
-        </svg>
-      ),
-    },
-    {
-      title: "Company Matters",
-      desc: "Specialized legal guidance in corporate law including company formation, mergers, shareholder disputes, and regulatory compliance.",
-      points: [
-        "Mergers & Acquisitions",
-        "Shareholder Disputes",
-        "Corporate Compliance",
-      ],
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.5"
-          />
-        </svg>
-      ),
-    },
-  ];
+  const [selectedArea, setSelectedArea] = useState(practiceAreas[0]);
 
   return (
-    <main>
-
+    <main className="bg-navy text-body antialiased">
       <Navbar />
 
-      {/* Hero Section */}
-      <section
-        className="border-b border-border bg-navy py-14 text-center text-body sm:py-20 lg:py-24"
-      >
-        <div className="site-container">
-
-          <p className="eyebrow mb-3">Focused legal representation</p>
-          <h1 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-heading sm:text-4xl md:text-5xl">
-            Our Practice Areas
+      <section className="border-b border-border bg-navy-alt">
+        <div className="site-container flex flex-col gap-4 py-12 sm:py-16">
+          <p className="eyebrow">Practice Directory</p>
+          <h1 className="max-w-4xl text-4xl font-medium leading-tight text-heading sm:text-5xl">
+            Specialized Legal Disciplines
           </h1>
-
-          <div className="mx-auto mb-6 mt-4 h-1 w-16 rounded-full bg-accent"></div>
-
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted">
-            Providing strategic legal counsel and dedicated representation
-            across diverse legal matters with professionalism and integrity.
+          <p className="max-w-3xl text-lg leading-8 text-muted">
+            Select a practice area to learn about its scope, the matters we
+            handle, and how our chambers can assist.
           </p>
-
         </div>
       </section>
 
+      <section className="site-container grid items-start gap-8 py-12 lg:grid-cols-12 lg:py-16">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:col-span-7">
+          {practiceAreas.map((area) => {
+            const isSelected = selectedArea.id === area.id;
 
-      {/* Practice Areas Grid */}
-      <section className="section-space bg-navy-alt">
-        <div className="site-container">
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-
-          {areas.map((area) => (
-            <div
-              key={area.title}
-              className="surface-card p-7 transition duration-200 hover:-translate-y-1 sm:p-8"
-            >
-
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-border text-accent">
-                {area.icon}
-              </div>
-
-              <h3 className="mb-4 text-2xl font-bold tracking-tight text-heading">
-                {area.title}
-              </h3>
-
-              <p className="leading-7 text-muted">
-                {area.desc}
-              </p>
-
-              <ul className="mt-6 space-y-2 border-t border-border pt-5 text-sm text-muted">
-                {area.points.map((point) => (
-                  <li key={point} className="flex items-center">
-                    <span aria-hidden="true" className="mr-3 h-1.5 w-1.5 rounded-full bg-accent"></span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-
-            </div>
-          ))}
-
+            return (
+              <button
+                key={area.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedArea(area)}
+                className={`group flex h-full flex-col justify-between gap-4 rounded-md border p-5 text-left transition-colors sm:p-6 ${
+                  isSelected
+                    ? "border-accent bg-navy-alt"
+                    : "border-border bg-navy-alt hover:border-accent"
+                }`}
+              >
+                <header className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col gap-1">
+                    <h2
+                      className={`text-xl font-medium transition-colors ${
+                        isSelected
+                          ? "text-accent"
+                          : "text-heading group-hover:text-accent"
+                      }`}
+                    >
+                      {area.title}
+                    </h2>
+                    <p className="text-xs font-bold text-muted">
+                      {area.subtitle}
+                    </p>
+                  </div>
+                  <area.Icon
+                    aria-hidden="true"
+                    className="mt-1 h-6 w-6 shrink-0 text-accent"
+                  />
+                </header>
+                <p className="text-sm leading-6 text-muted">{area.summary}</p>
+                <span className="flex items-center gap-2 pt-1 text-sm font-bold text-accent">
+                  Inspect Scope
+                  <span aria-hidden="true">→</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
-        </div>
-      </section>
 
-
-      {/* CTA Section */}
-      <section className="section-space bg-navy text-center">
-
-        <div className="site-container">
-
-          <p className="eyebrow mb-3">Start with a conversation</p>
-          <h2 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">
-            Need Legal Assistance?
-          </h2>
-
-          <p className="mx-auto mb-10 mt-4 max-w-2xl text-lg leading-7 text-muted">
-            Advocate Depankar Chakraborty is ready to assist you.
-            Schedule a confidential consultation today.
-          </p>
-
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
-
-            <a
-              href="tel:01715353165"
-              className="button-secondary"
-            >
-              Call Now
-            </a>
-
-            <Link
-              href="/Contact"
-              className="button-primary"
-            >
-              Book Appointment
-            </Link>
-
+        <aside
+          aria-live="polite"
+          className="flex flex-col gap-6 rounded-md border border-accent bg-navy-alt p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-5"
+        >
+          <div className="flex flex-col gap-2 border-b border-border pb-4">
+            <p className="eyebrow">{selectedArea.eyebrow}</p>
+            <h2 className="text-2xl font-medium text-heading sm:text-3xl">
+              {selectedArea.title}
+            </h2>
           </div>
 
-        </div>
+          <p className="text-sm leading-7 text-muted">{selectedArea.detail}</p>
 
+          <div className="flex flex-col gap-3">
+            <h3 className="eyebrow">Core Matters Handled</h3>
+            <ul className="flex flex-col gap-3">
+              {selectedArea.matters.map((matter) => (
+                <li
+                  key={matter}
+                  className="flex items-start gap-3 text-sm leading-6 text-body"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-accent"
+                  >
+                    ✓
+                  </span>
+                  <span>{matter}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-3 pt-2">
+            <Link href="/Contact" className="button-primary w-full">
+              {selectedArea.action}
+            </Link>
+            <Link href="/Contact" className="button-secondary w-full">
+              Discuss This Practice Area
+            </Link>
+          </div>
+        </aside>
       </section>
 
-
       <Footer />
-
     </main>
   );
 }
