@@ -69,6 +69,36 @@ export default async function TeamMemberPage({ params }: ProfilePageProps) {
                 {member.summary}
               </p>
 
+              <div className="mt-6 rounded border border-border bg-navy p-5">
+                <h2 className="text-lg font-bold text-heading">
+                  Contact Details
+                </h2>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide text-muted">
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="break-all text-sm font-bold text-accent hover:underline"
+                    >
+                      {member.email}
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide text-muted">
+                      Office phone
+                    </p>
+                    <a
+                      href={`tel:${member.phone}`}
+                      className="text-sm font-bold text-accent hover:underline"
+                    >
+                      {member.phone}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
               <div className="mt-7 flex flex-wrap gap-3">
                 <span className="rounded border border-border bg-navy px-4 py-2 text-sm font-bold text-accent">
                   {member.experience}

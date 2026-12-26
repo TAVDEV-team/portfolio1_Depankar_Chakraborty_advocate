@@ -107,7 +107,7 @@ export default function TeamPage() {
                 key={member.name}
                 href={`/Team/${member.slug}`}
                 aria-label={`View profile for ${member.name}`}
-                className={`group flex h-full flex-col overflow-hidden rounded-md border border-border bg-navy-alt transition-colors hover:border-accent ${
+                className={`p-6 group flex h-full flex-col overflow-hidden rounded-md border border-border bg-navy-alt transition-colors hover:border-accent ${
                   index === teamMembers.length - 1 && teamMembers.length % 3 === 1
                     ? "lg:col-start-2"
                     : ""
@@ -116,12 +116,12 @@ export default function TeamPage() {
                 <Image
                   src={member.image}
                   alt={`Portrait of ${member.name}`}
-                  width={1200}
-                  height={800}
+                  width={1500}
+                  height={1000}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="h-56 w-full object-cover object-top"
+                  className="h-80 w-full object-cover object-top"
                 />
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-xl font-medium text-heading">
                     {member.name}
                   </h3>
