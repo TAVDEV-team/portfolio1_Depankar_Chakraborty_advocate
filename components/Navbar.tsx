@@ -1,10 +1,13 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 
 export default function Navbar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const pathname = usePathname();
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 64rem)");
@@ -49,7 +52,8 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="transition-colors duration-200 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className="border-b border-transparent py-1 transition-colors duration-200 aria-[current=page]:border-accent aria-[current=page]:text-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 {item.name}
               </Link>

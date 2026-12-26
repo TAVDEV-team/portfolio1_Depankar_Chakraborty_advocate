@@ -129,11 +129,11 @@ const handleSubmit = async (e: React.FormEvent) => {
             <div className="grid md:grid-cols-2 gap-6">
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-heading">
+                <label htmlFor="home-name" className="mb-2 block text-sm font-semibold text-heading">
                   Full Name
                 </label>
 
-                <input
+                <input id="home-name"
                     className="form-control"
                     placeholder="Your name"
                     name="name"
@@ -144,11 +144,13 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-heading">
+                <label htmlFor="home-email" className="mb-2 block text-sm font-semibold text-heading">
                   Email
                 </label>
 
-              <input
+              <input id="home-email"
+                type="email"
+                required
                 className="form-control"
                 placeholder="name@mail.com"
                 name="email"
@@ -162,11 +164,11 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-      <label className="mb-2 block text-sm font-semibold text-heading">
+      <label htmlFor="home-subject" className="mb-2 block text-sm font-semibold text-heading">
         Legal Matter Type
       </label>
 
-      <select
+      <select id="home-subject"
         name="subject"
         value={form.subject}
         onChange={handleChange}
@@ -184,11 +186,11 @@ const handleSubmit = async (e: React.FormEvent) => {
 
             <div>
 
-              <label className="mb-2 block text-sm font-semibold text-heading">
+              <label htmlFor="home-message" className="mb-2 block text-sm font-semibold text-heading">
                 Case Description
               </label>
 
-              <textarea
+              <textarea id="home-message"
               rows={5}
               className="form-control"
               placeholder="Briefly describe your case..."

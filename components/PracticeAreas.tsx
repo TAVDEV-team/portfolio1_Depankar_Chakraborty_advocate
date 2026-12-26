@@ -3,6 +3,13 @@
 import Link from "next/link";
 import { FaBalanceScale, FaGavel, FaFileInvoiceDollar, FaBuilding } from "react-icons/fa";
 
+const areas = [
+  { Icon: FaBalanceScale, title: "Civil Law", desc: "Property disputes, contracts, and civil litigation." },
+  { Icon: FaGavel, title: "Criminal Defense", desc: "Strong defense for criminal cases." },
+  { Icon: FaFileInvoiceDollar, title: "Income Tax", desc: "Tax planning, compliance, and dispute resolution." },
+  { Icon: FaBuilding, title: "Company Matters", desc: "Corporate registration, compliance, and advisory." },
+];
+
 export default function PracticeAreas() {
   return (
     <section className="section-space bg-navy text-body">
@@ -21,60 +28,17 @@ export default function PracticeAreas() {
           </p>
         </div>
 
-        <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-          <div className="surface-card group flex h-full flex-col items-start gap-4 p-7 transition duration-200 hover:-translate-y-1">
-            <div className="rounded-lg border border-border p-3">
-              <FaBalanceScale aria-hidden="true" className="text-2xl text-accent" />
-            </div>
-            <h3 className="text-xl font-bold text-heading">Civil Law</h3>
-            <p className="text-sm leading-6 text-muted">
-              Property disputes, contracts, and civil litigation.
-            </p>
-            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-accent hover:underline">
-              Learn more <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          <div className="surface-card group flex h-full flex-col items-start gap-4 p-7 transition duration-200 hover:-translate-y-1">
-            <div className="rounded-lg border border-border p-3">
-              <FaGavel aria-hidden="true" className="text-2xl text-accent" />
-            </div>
-            <h3 className="text-xl font-bold text-heading">Criminal Defense</h3>
-            <p className="text-sm leading-6 text-muted">
-              Strong defense for criminal cases.
-            </p>
-            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-accent hover:underline">
-              Learn more <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          <div className="surface-card group flex h-full flex-col items-start gap-4 p-7 transition duration-200 hover:-translate-y-1">
-            <div className="rounded-lg border border-border p-3">
-              <FaFileInvoiceDollar aria-hidden="true" className="text-2xl text-accent" />
-            </div>
-            <h3 className="text-xl font-bold text-heading">Income Tax</h3>
-            <p className="text-sm leading-6 text-muted">
-              Tax planning, compliance, and dispute resolution.
-            </p>
-            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-accent hover:underline">
-              Learn more <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          <div className="surface-card group flex h-full flex-col items-start gap-4 p-7 transition duration-200 hover:-translate-y-1">
-            <div className="rounded-lg border border-border p-3">
-              <FaBuilding aria-hidden="true" className="text-2xl text-accent" />
-            </div>
-            <h3 className="text-xl font-bold text-heading">Company Matters</h3>
-            <p className="text-sm leading-6 text-muted">
-              Corporate registration, compliance, and advisory.
-            </p>
-            <Link href="/Practice_Areas" className="mt-auto pt-2 font-semibold text-accent hover:underline">
-              Learn more <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-        </div>
+        <ul className="mx-auto max-w-4xl border-t border-border">
+          {areas.map(({ Icon, title, desc }) => (
+            <li key={title} className="border-b border-border">
+              <Link href="/Practice_Areas" className="group grid grid-cols-[2.5rem_1fr] items-center gap-x-4 py-7 sm:grid-cols-[3rem_14rem_1fr]">
+                <Icon aria-hidden="true" className="text-2xl text-accent" />
+                <h3 className="text-2xl text-heading transition-colors group-hover:text-accent">{title}</h3>
+                <p className="col-start-2 text-muted sm:col-start-3">{desc}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

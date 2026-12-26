@@ -2,7 +2,6 @@ import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
-  console.log(req)
   const { name, email, message,subject } = await req.json();
 
   if (!name || !email || !message || !subject) {
@@ -30,7 +29,6 @@ await transporter.sendMail({
     return NextResponse.json({ message: 'Email sent successfully!' });
   } catch (err: unknown) {
     console.error(err);
-    const message = err instanceof Error ? err.message : 'Email failed';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: 'Email could not be sent. Please call us instead.' }, { status: 500 });
   }
 }
