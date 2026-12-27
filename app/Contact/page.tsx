@@ -3,8 +3,17 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { useState } from 'react';
 
+const WHATSAPP_NUMBER = '8801715353165';
+
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: '', email: '', message: '',subject:'' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+    subject: '',
+    contactMethod: 'email',
+  });
   const [status, setStatus] = useState('');
 
   const handleChange = (
@@ -12,37 +21,64 @@ export default function ContactPage() {
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
     >
   ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    if (name === 'contactMethod') {
+      setForm((currentForm) => ({
+        ...currentForm,
+        contactMethod: value === 'whatsapp' ? 'whatsapp' : 'email',
+      }));
+      return;
+    }
+
+    setForm((currentForm) => ({ ...currentForm, [name]: value }));
   };
 
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  
-  // Check form data in console first
-  console.log('Submitting form:', form);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-  setStatus('Sending...');
+    if (form.contactMethod === 'whatsapp') {
+      const message = [
+        'Hello, I would like to request a legal consultation.',
+        `Name: ${form.name}`,
+        `WhatsApp number: ${form.phone}`,
+        `Legal matter: ${form.subject}`,
+        `Case description: ${form.message}`,
+      ].join('\n');
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    });
-    const data = await res.json();
-    console.log('Response from API:', data);
-
-    if (res.ok) {
-      setStatus('Message sent successfully!');
-      setForm({ name: '', email: '',subject:'', message: '' });
-    } else {
-      setStatus(`Error: ${data.error}`);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      setStatus('WhatsApp opened. Review your message and press Send to contact the lawyer.');
+      return;
     }
-  } catch (err) {
-    console.log('Fetch error:', err);
-    setStatus('Something went wrong.');
-  }
-};
+
+    setStatus('Sending email...');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        setStatus('Message sent successfully!');
+        setForm({
+          name: '',
+          email: '',
+          phone: '',
+          message: '',
+          subject: '',
+          contactMethod: 'email',
+        });
+      } else {
+        setStatus(`Error: ${data.error}`);
+      }
+    } catch {
+      setStatus('Something went wrong. Please try again or contact us directly.');
+    }
+  };
 
 
   return (
@@ -191,7 +227,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             </h2>
 
             <p className="mt-2 leading-7 text-muted">
-              Briefly describe your case and we will contact you shortly.
+              Choose email to send your request to our inbox, or WhatsApp to open a chat with the lawyer.
             </p>
 
           </div>
@@ -199,7 +235,23 @@ const handleSubmit = async (e: React.FormEvent) => {
 
           <form className="space-y-6 p-6 sm:p-8" onSubmit={handleSubmit}>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="contact-method" className="mb-2 block text-sm font-semibold text-heading">
+                Preferred contact method
+              </label>
+              <select
+                id="contact-method"
+                className="form-control"
+                name="contactMethod"
+                value={form.contactMethod}
+                onChange={handleChange}
+              >
+                <option value="email">Email</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
 
               <div>
                 <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-heading">
@@ -213,24 +265,25 @@ const handleSubmit = async (e: React.FormEvent) => {
                     name="name"
                     value={form.name}
                     onChange={handleChange}
+                    required
                   />
               </div>
 
 
               <div>
-                <label htmlFor="contact-email" className="mb-2 block text-sm font-semibold text-heading">
-                  Email
+                <label htmlFor="contact-address" className="mb-2 block text-sm font-semibold text-heading">
+                  {form.contactMethod === 'email' ? 'Your email address' : 'Your WhatsApp number'}
                 </label>
-
-              <input
-                id="contact-email"
-                type="email"
-                className="form-control"
-                placeholder="name@mail.com"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-              />
+                <input
+                  id="contact-address"
+                  type={form.contactMethod === 'email' ? 'email' : 'tel'}
+                  className="form-control"
+                  placeholder={form.contactMethod === 'email' ? 'name@mail.com' : 'Your phone number'}
+                  name={form.contactMethod === 'email' ? 'email' : 'phone'}
+                  value={form.contactMethod === 'email' ? form.email : form.phone}
+                  onChange={handleChange}
+                  required
+                />
               </div>
 
             </div>
@@ -248,6 +301,7 @@ const handleSubmit = async (e: React.FormEvent) => {
         name="subject"
         value={form.subject}
         onChange={handleChange}
+        required
          >
         <option value="">Select Case Type</option>
         <option value="Civil">Civil</option>
@@ -280,7 +334,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
 
             <button type="submit" className="button-primary">
-              Submit Request
+              {form.contactMethod === 'email' ? 'Send Email Request' : 'Continue to WhatsApp'}
             </button>
 
           </form>

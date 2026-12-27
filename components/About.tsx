@@ -33,7 +33,7 @@ export default function About() {
             <div className="rounded border border-border bg-navy p-4">
               <h3 className="mb-2 font-bold text-heading">Education</h3>
               <p className="text-sm leading-6 text-muted">
-                LL.B. (Honours), Ahsanullah University
+                LL.B. (Honours), ASA University Bangladesh
               </p>
               <p className="text-sm leading-6 text-muted">
                 LL.M., Jagannath University

@@ -92,7 +92,7 @@ export default function About() {
             <div>
               <h3 className="mb-3 text-lg font-medium text-heading">Education</h3>
               <ul className="space-y-2 text-sm leading-6 text-muted">
-                <li>LL.B. (Honours), Ahsanullah University</li>
+                <li>LL.B. (Honours), ASA University Bangladesh</li>
                 <li>LL.M., Jagannath University</li>
               </ul>
             </div>

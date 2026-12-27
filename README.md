@@ -35,3 +35,24 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # portfolio1_Depankar_Chakraborty_advocate
+
+## Contact form delivery
+
+The Contact page lets visitors choose email or WhatsApp. Email requests are sent
+to `CONTACT_EMAIL` through the configured SMTP account. WhatsApp opens a chat
+with the lawyer and fills in the request; the visitor must review and press Send
+in WhatsApp to deliver it.
+
+Add these values to `.env.local` for email delivery, then set the same variables
+in the production hosting environment:
+
+```env
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+CONTACT_EMAIL=crajib8844@gmail.com
+```
+
+Use the SMTP credentials and port provided by your email provider. Port `465`
+uses a secure SMTP connection.
