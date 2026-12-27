@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   FaBalanceScale,
@@ -101,6 +101,7 @@ const practiceAreas: PracticeArea[] = [
 
 export default function PracticeAreas() {
   const [selectedArea, setSelectedArea] = useState(practiceAreas[0]);
+  const detailsRef = useRef<HTMLElement>(null);
 
   return (
     <main className="bg-navy text-body antialiased">
@@ -120,7 +121,7 @@ export default function PracticeAreas() {
       </section>
 
       <section className="site-container grid items-start gap-8 py-12 lg:grid-cols-12 lg:py-16">
-        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:col-span-7">
+        <div className="grid grid-cols-2 items-stretch gap-4 sm:gap-5 lg:col-span-7">
           {practiceAreas.map((area) => {
             const isSelected = selectedArea.id === area.id;
 
@@ -129,17 +130,25 @@ export default function PracticeAreas() {
                 key={area.id}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setSelectedArea(area)}
-                className={`group flex h-full flex-col justify-between gap-4 rounded-md border p-5 text-left transition-colors sm:p-6 ${
+                onClick={() => {
+                  setSelectedArea(area);
+                  if (window.matchMedia("(max-width: 1023px)").matches) {
+                    detailsRef.current?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  }
+                }}
+                className={`group flex h-full flex-col justify-between gap-3 rounded-md border p-4 text-left transition-colors sm:gap-4 sm:p-6 ${
                   isSelected
                     ? "border-accent bg-navy-alt"
                     : "border-border bg-navy-alt hover:border-accent"
                 }`}
               >
-                <header className="flex items-start justify-between gap-4">
+                <header className="flex items-start justify-between gap-2 sm:gap-4">
                   <div className="flex flex-col gap-1">
                     <h2
-                      className={`text-xl font-medium transition-colors ${
+                      className={`text-base font-medium transition-colors sm:text-xl ${
                         isSelected
                           ? "text-accent"
                           : "text-heading group-hover:text-accent"
@@ -147,18 +156,21 @@ export default function PracticeAreas() {
                     >
                       {area.title}
                     </h2>
-                    <p className="text-xs font-bold text-muted">
+                    <p className="hidden text-xs font-bold text-muted sm:block">
                       {area.subtitle}
                     </p>
                   </div>
                   <area.Icon
                     aria-hidden="true"
-                    className="mt-1 h-6 w-6 shrink-0 text-accent"
+                    className="mt-1 h-5 w-5 shrink-0 text-accent sm:h-6 sm:w-6"
                   />
                 </header>
-                <p className="text-sm leading-6 text-muted">{area.summary}</p>
+                <p className="hidden text-sm leading-6 text-muted sm:block">
+                  {area.summary}
+                </p>
                 <span className="flex items-center gap-2 pt-1 text-sm font-bold text-accent">
-                  Inspect Scope
+                  <span className="sm:hidden">Details</span>
+                  <span className="hidden sm:inline">Inspect Scope</span>
                   <span aria-hidden="true">→</span>
                 </span>
               </button>
@@ -167,8 +179,9 @@ export default function PracticeAreas() {
         </div>
 
         <aside
+          ref={detailsRef}
           aria-live="polite"
-          className="flex flex-col gap-6 rounded-md border border-accent bg-navy-alt p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-5"
+          className="scroll-mt-24 flex flex-col gap-6 rounded-md border border-accent bg-navy-alt p-6 sm:p-8 lg:sticky lg:top-28 lg:col-span-5"
         >
           <div className="flex flex-col gap-2 border-b border-border pb-4">
             <p className="eyebrow">{selectedArea.eyebrow}</p>
