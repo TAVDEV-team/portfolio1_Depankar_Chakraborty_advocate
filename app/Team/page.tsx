@@ -39,7 +39,7 @@ export default function TeamPage() {
           >
             <div className="lg:col-span-4">
               <Image
-                src="/Rajib.webp"
+                src="/rajib2.jpg"
                 alt="Adv. Depankar Chakraborty Rajib"
                 width={960}
                 height={1280}
